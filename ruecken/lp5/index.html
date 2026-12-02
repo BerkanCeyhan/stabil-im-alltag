@@ -106,16 +106,18 @@ sup{font-size:.7em;line-height:0}
 /* lp5: animierter Rücken im ersten Bild. Elektroden leuchten, Impulse laufen in die Rückenmuskeln. */
 .slides>.puls{flex:0 0 100%;width:100%;aspect-ratio:4/3;scroll-snap-align:center;position:relative;overflow:hidden;background:#e9e6e1}
 .puls img{width:100%;height:100%;object-fit:cover}
+.slides>video{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center;background:#e9e6e1}
+.zwei video{border-radius:var(--r);border:1px solid var(--line);width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9e6e1}
 .puls span{position:absolute;pointer-events:none}
-.p-muskel{top:24%;width:7%;height:36%;border-radius:50%;background:radial-gradient(closest-side,rgba(214,38,26,.6),rgba(214,38,26,0));mix-blend-mode:multiply;opacity:0;animation:p-muskel 2.4s ease-in-out infinite}
-.p-pad{top:54%;width:9%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,90,.98),rgba(255,60,40,.7) 45%,rgba(255,60,40,0));mix-blend-mode:screen;opacity:.15;animation:p-pad 2.4s ease-in-out infinite,p-zit .11s linear infinite}
-.p-welle{left:29%;top:47%;width:36%;height:24%;border-radius:50%;border-top:3px solid rgba(255,72,50,.9);opacity:0;animation:p-welle 2.4s ease-out infinite}
-.p-welle.w2{animation-delay:.6s}.p-welle.w3{animation-delay:1.2s}
+.p-muskel{top:45%;width:5%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(214,38,26,.6),rgba(214,38,26,0));mix-blend-mode:multiply;opacity:0;animation:p-muskel 2.4s ease-in-out infinite}
+.p-pad{top:65%;width:5.4%;height:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,90,.98),rgba(255,60,40,.7) 45%,rgba(255,60,40,0));mix-blend-mode:screen;opacity:.15;animation:p-pad 2.4s ease-in-out infinite,p-zit .11s linear infinite}
+.p-welle{left:29%;top:55%;width:17%;height:12%;border-radius:50%;border-top:3px solid rgba(255,72,50,.9);opacity:0;animation:p-welle 2.4s ease-out infinite}
+.p-welle.w2{animation-delay:1.2s}
 .p-chip{left:3.5%;bottom:4.5%;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);color:var(--ink);border-radius:30px;padding:6px 13px 6px 10px;font-size:14px;font-weight:700;line-height:1.2;box-shadow:0 2px 10px rgba(20,35,58,.18)}
 .p-chip i{width:10px;height:10px;border-radius:50%;background:#e8392b;flex:0 0 10px;animation:p-pad 2.4s ease-in-out infinite}
 @keyframes p-pad{0%,100%{opacity:.15}12%,55%{opacity:1}78%{opacity:.15}}
 @keyframes p-muskel{0%,100%{opacity:0}28%,60%{opacity:1}86%{opacity:0}}
-@keyframes p-welle{0%{opacity:0;transform:translateY(0) scale(.55)}15%{opacity:.95}100%{opacity:0;transform:translateY(-26%) scale(1.45)}}
+@keyframes p-welle{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translateY(-55%) scale(1.25)}}
 @keyframes p-zit{0%{transform:translateX(0)}25%{transform:translateX(1px)}75%{transform:translateX(-1px)}100%{transform:translateX(0)}}
 .unterzeile{font-size:17px;color:var(--ink-2);margin:-6px 0 var(--a2)}
 
@@ -326,7 +328,7 @@ details p{color:var(--ink-2);padding-right:10px}
   .kl-preis{flex-direction:row;justify-content:flex-start;max-width:420px;font-size:16px}
   .kaufleiste .btn{width:340px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kaufleiste,.kaufleiste.show{transition:none}.puls span{animation:none!important}.p-pad{opacity:.85}.p-muskel{opacity:.8}.p-welle{opacity:.5}.p-welle.w2,.p-welle.w3{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kaufleiste,.kaufleiste.show{transition:none}.puls span{animation:none!important}.p-pad{opacity:.85}.p-muskel{opacity:.8}.p-welle{opacity:.5}.p-welle.w2{display:none}}
 </style>
 </head>
 <body>
@@ -360,23 +362,23 @@ details p{color:var(--ink-2);padding-right:10px}
 
     <div class="gal">
       <div class="slides" id="slides">
-        <div class="puls" role="img" aria-label="Der Wellenpuls LWS sitzt am unteren Rücken. Die Elektroden im Gurt leuchten rot auf und senden Impulse in die Rückenmuskeln.">
-          <img src="../../assets/lp5/hero-ruecken.jpg" alt="" width="960" height="720">
-          <span class="p-muskel" style="left:40%"></span><span class="p-muskel" style="left:47%"></span>
-          <span class="p-welle"></span><span class="p-welle w2"></span><span class="p-welle w3"></span>
-          <span class="p-pad" style="left:31.5%"></span><span class="p-pad" style="left:37.5%"></span><span class="p-pad" style="left:47.5%"></span><span class="p-pad" style="left:53%"></span>
+        <div class="puls" role="img" aria-label="Frau sitzt auf dem Sofa, von hinten gesehen. Der Wellenpuls LWS sitzt am unteren Rücken, die Elektroden leuchten rot auf und senden Impulse in die tiefen Muskeln direkt über dem Gurt.">
+          <img src="../../assets/lp5/sofa-hinten.jpg" alt="" width="1200" height="896">
+          <span class="p-muskel" style="left:33.2%"></span><span class="p-muskel" style="left:38.4%"></span>
+          <span class="p-welle"></span><span class="p-welle w2"></span>
+          <span class="p-pad" style="left:30.6%"></span><span class="p-pad" style="left:34.2%"></span><span class="p-pad" style="left:38.6%"></span><span class="p-pad" style="left:42.6%"></span>
           <span class="p-chip"><i></i>Impulse für die tiefen Rückenmuskeln</span>
         </div>
         <img class="only-selbst" src="../../assets/lp3/anwendung-sofa.jpg" alt="Frau sitzt auf dem Sofa und sieht fern, der Wellenpuls LWS sitzt um ihre Taille" width="928" height="650">
         <img class="only-eltern" src="../../assets/lp3/anwendung-sessel.jpg" alt="Älterer Mann sitzt im Sessel, der Wellenpuls LWS sitzt um seine Taille" width="618" height="700">
-        <img src="../../assets/lp5/wirkung.jpg" alt="Die Elektroden im Gurt liegen am unteren Rücken. Die Lupe zeigt die tiefen Muskeln an der Wirbelsäule, die sich bei jedem Impuls anspannen." width="1200" height="900">
-        <img src="../../assets/lp5/paket.jpg" alt="Das Rücken-Paket: Wellenpuls LWS mit Reiseetui, Videokurs, E-Book mit Checkliste und 1:1-Gespräch mit Gründer Christian" width="1200" height="900">
+        <video src="../../assets/lp5/wirkung.mp4" poster="../../assets/lp5/wirkung-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Nahaufnahme des unteren Rückens: Die Elektroden im Gurt pulsieren rot, im selben Takt spannen sich die tiefen Muskeln direkt neben der Lendenwirbelsäule an."></video>
+        <img src="../../assets/lp5/paket.jpg" alt="Das Rücken-Paket: Wellenpuls LWS, Videokurs, E-Book mit Checkliste und 1:1-Gespräch mit Gründer Christian" width="1200" height="900">
         <img src="../../assets/lp3/lifestyle-ordentlich.jpg" alt="Frau von hinten, der Gurt sitzt unter der Bluse am unteren Rücken" width="1200" height="800">
       </div>
       <div class="thumbs" id="thumbs" aria-label="Bilder">
-        <button type="button" aria-current="true" aria-label="Bild 1: Gurt am unteren Rücken"><img src="../../assets/lp5/hero-ruecken.jpg" alt=""></button>
+        <button type="button" aria-current="true" aria-label="Bild 1: Gurt am unteren Rücken"><img src="../../assets/lp5/sofa-hinten.jpg" alt=""></button>
         <button type="button" aria-label="Bild 2: Anwendung im Sitzen"><img class="only-selbst" src="../../assets/lp3/anwendung-sofa.jpg" alt=""><img class="only-eltern" src="../../assets/lp3/anwendung-sessel.jpg" alt=""></button>
-        <button type="button" aria-label="Bild 3: So wirkt er"><img src="../../assets/lp5/wirkung.jpg" alt=""></button>
+        <button type="button" aria-label="Bild 3: So wirkt er"><img src="../../assets/lp5/wirkung-poster.jpg" alt=""></button>
         <button type="button" aria-label="Bild 4: das Paket"><img src="../../assets/lp5/paket.jpg" alt=""></button>
         <button type="button" aria-label="Bild 5: Gurt am Rücken"><img src="../../assets/lp3/lifestyle-ordentlich.jpg" alt=""></button>
       </div>
@@ -453,7 +455,7 @@ details p{color:var(--ink-2);padding-right:10px}
 <!-- ═══ Wirkprinzip ═══ -->
 <section class="abschnitt grund-wash">
   <div class="wrap zwei">
-    <img src="../../assets/lp5/wirkung.jpg" alt="Die Elektroden im Gurt liegen am unteren Rücken. Die Lupe zeigt die tiefen Muskeln an der Wirbelsäule, die sich bei jedem Impuls anspannen." width="1200" height="900" loading="lazy">
+    <video src="../../assets/lp5/wirkung.mp4" poster="../../assets/lp5/wirkung-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Nahaufnahme des unteren Rückens: Die Elektroden im Gurt pulsieren rot, im selben Takt spannen sich die tiefen Muskeln direkt neben der Lendenwirbelsäule an."></video>
     <div>
       <h2>So wirkt der Wellenpuls am unteren Rücken</h2>
       <p>Im Gurt sitzen Elektroden, die am unteren Rücken direkt auf der Haut liegen. Sie geben elektrische Impulse<sup>*</sup> an die tiefen Muskeln entlang der Wirbelsäule. Bei jedem Impuls spannt sich der Muskel an und entspannt sich wieder, wie bei einer Übung. Mit 2-mal 20 Minuten pro Woche werden diese Muskeln kräftiger und geben dem Rücken mehr Halt. Sie bleiben dabei einfach sitzen, auf dem Sofa, im Sessel oder am Schreibtisch.</p>
@@ -683,6 +685,12 @@ details p{color:var(--ink-2);padding-right:10px}
     var i=Math.round(s.scrollLeft/s.clientWidth);
     t.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false');});
   });},{passive:true});
+})();
+
+/* Schleifenvideos: bei "Bewegung reduzieren" angehalten */
+(function(){
+  try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){return;}
+  document.querySelectorAll('video[loop]').forEach(function(v){v.removeAttribute('autoplay');v.pause();});
 })();
 
 /* Weitere Google-Bewertungen einblenden */
