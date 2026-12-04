@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Rabatt-Anzeige Vorlage</title>
+<!--
+  Vorlage fuer die Rabatt-Anzeigen (1080 x 1350): 299 EUR mit 190 EUR Neukunden-Rabatt, Code NEUKUNDE.
+  Gerendert von scripts/render-rabatt-ads.cjs. Parameter: ?zg=eltern | ruecken
+  Das Produkt ist der echte Packshot, kein KI-Bild. Ziel-URL der Anzeigen immer mit ?angebot=neukunde.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Literata:opsz,wght@7..72,700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:linear-gradient(180deg,#0f2740 0%,#1f4a6e 100%);font-family:'Atkinson Hyperlegible Next',Arial,sans-serif;color:#fff;position:relative}
+.logo{position:absolute;top:54px;right:54px;width:238px}
+.head{position:absolute;top:128px;left:76px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.kicker{position:absolute;top:66px;left:76px;font-size:34px;font-weight:700;color:#c4d4e4}
+.head span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:112px;line-height:1;color:#0f2740;background:#86dcb8;padding:6px 18px 4px}
+.prod{position:absolute;left:50%;top:735px;transform:translate(-50%,-50%);width:690px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.prod img{width:100%}
+.price{position:absolute;left:76px;bottom:150px}
+.price .now{font-family:'Literata',serif;font-size:132px;font-weight:700;line-height:1}
+.price .was{font-size:34px;color:#c4d4e4;margin-top:10px}
+.price .now s{font-size:60px;font-weight:700;color:#c4d4e4;margin-left:18px;vertical-align:middle;text-decoration-thickness:4px}
+.code{display:inline-block;margin-top:14px;font-size:34px;font-weight:700;color:#fff}
+.code b{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;color:#0f2740;background:#86dcb8;border:3px dashed #0f2740;padding:2px 14px;border-radius:10px;margin-left:8px}
+.price .was s{opacity:.85}
+.ticks{position:absolute;left:76px;bottom:60px;display:flex;gap:30px;font-size:30px;font-weight:700;color:#e8f1f7}
+.ticks span::before{content:'✓ ';color:#86dcb8}
+.seal{position:absolute;right:70px;bottom:120px;width:250px;height:250px}
+</style>
+</head>
+<body>
+<img class="logo" src="../v2/logo-weiss.png" alt="">
+<div class="head" id="head"></div>
+<div class="prod"><img src="../v2/packshot-frei.png" alt=""></div>
+<div class="kicker" id="kicker"></div>
+<div class="price"><div class="now">299 €<s>489 €</s></div><div class="code">Mit Code<b>NEUKUNDE</b></div></div>
+<div class="ticks"><span>Kostenloser Versand</span><span>Einmalige Zahlung</span></div>
+<svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+  <path id="sp" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" fill="none"/>
+  <circle cx="60" cy="60" r="58" fill="#0b1f33"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#86dcb8" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="33" fill="#86dcb8"/>
+  <text font-family="Atkinson Hyperlegible Next, Arial" font-size="10" font-weight="700" fill="#fff"><textPath href="#sp" textLength="272" lengthAdjust="spacing">GELD-ZURÜCK-GARANTIE · 30 TAGE TESTEN ·</textPath></text>
+  <text x="60" y="64" text-anchor="middle" font-family="Literata, Georgia" font-size="27" font-weight="700" fill="#0f2740">30</text>
+  <text x="60" y="78" text-anchor="middle" font-family="Atkinson Hyperlegible Next, Arial" font-size="9" font-weight="700" letter-spacing="1" fill="#0f2740">TAGE</text>
+</svg>
+<script>
+var p=new URLSearchParams(location.search), zg=p.get('zg')||'eltern';
+document.getElementById('kicker').textContent = zg==='ruecken' ? 'Rückentraining im Sitzen' : 'Rückentraining für Ihre Eltern';
+document.getElementById('head').innerHTML = ['190 € Rabatt','für Neukunden.'].map(function(l){return '<span>'+l+'</span>';}).join('');
+</script>
+</body>
+</html>
