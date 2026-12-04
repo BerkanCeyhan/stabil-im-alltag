@@ -1,8 +1,13 @@
-
 # Secrets
 .env
 self_client.json
 *self_client*.json
 
+# Lokales Rohmaterial (Marke, UGC, Referenzen, interne Notizen), nie ins Repo
+/_lokal/
+
 # Visual-Companion-Entwuerfe, nicht Teil der Seite
 .superpowers/
+
+# Python
+__pycache__/

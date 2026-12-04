@@ -2,7 +2,7 @@
  * Eigene Lesemessung für Advertorial, Landingpage, Checkout und Danke-Seite.
  *
  * Schreibt über dasselbe Apps Script wie die Quiz-Schritte in das Blatt "Seiten"
- * der Quiz-Tabelle (apps-script/quiz-sheet, Nutzlast typ "seite").
+ * der Quiz-Tabelle (_technik/apps-script/quiz-sheet, Nutzlast typ "seite").
  *
  * Ohne Cookie und ohne localStorage: Die Sitzungs-ID lebt nur im Arbeitsspeicher
  * dieser einen Seite, es wird nichts auf dem Gerät gespeichert oder von dort
