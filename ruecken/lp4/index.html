@@ -11,13 +11,13 @@
 <link rel="apple-touch-icon" href="../../assets/logo_transparent.png">
 <script>
 /* Variante für Käufer, die für jemand anderen bestellen: ?fuer=eltern.
-   Rabattaktion (Klasse bf): Cyber Week 1.12. bis 4.12.2026 automatisch (davor Black Friday 20.–30.11.), ?bf=1 zeigt sie zur Vorschau, ?bf=0 blendet sie aus.
+   Rabattaktion (Klasse bf): zurzeit keine (zuletzt Cyber Week 1.–4.12.2026, davor Black Friday 20.–30.11.). Für eine neue Aktion Zeitraum hier und in assets/aktion.js setzen und .bf-an-Elemente einbauen; ?bf=1 zeigt sie zur Vorschau.
    Beides läuft vor dem ersten Rendern. */
 (function(){try{
   var p=new URLSearchParams(location.search),d=document.documentElement;
   if((p.get('fuer')||'').toLowerCase()==='eltern')d.classList.add('v-eltern');
-  var n=Date.now(),von=Date.parse('2026-12-01T00:00:00+01:00'),bis=Date.parse('2026-12-05T00:00:00+01:00'),b=p.get('bf');
-  if(b==='1'||(b!=='0'&&n>=von&&n<bis))d.classList.add('bf');
+  var n=Date.now(),von=Date.parse('2026-12-01T00:00:00+01:00'),b=p.get('bf');
+  if(b==='1')d.classList.add('bf');
   /* Weihnachtshinweis: ab Aktionsbeginn bis 24.12.2026, außerdem in der Geschenk-Variante und in der Vorschau */
   if(b==='1'||d.classList.contains('v-eltern')||(n>=von&&n<Date.parse('2026-12-25T00:00:00+01:00')))d.classList.add('xmas');
 }catch(e){}})();
@@ -316,7 +316,6 @@ details p{color:var(--ink-2);padding-right:10px}
 
 <div class="streifen">
   <span class="bf-aus">30 Tage testen, Geld zurück · Kostenloser Versand</span>
-  <span class="bf-an">Cyber Week: zusätzlich 190 € Rabatt mit dem Code CYBERMONDAY <span class="cd" data-cd></span></span>
 </div>
 
 <header class="kopf"><img src="../../assets/logo_transparent.png" alt="Stabil im Alltag" width="115" height="46"></header>
@@ -356,7 +355,7 @@ details p{color:var(--ink-2);padding-right:10px}
     <div class="kauf">
       <div class="geschenk nur-xmas">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20V6H2zM12 6v15M12 6c-1-3-5-4-5-1.5S10 6 12 6zm0 0c1-3 5-4 5-1.5S14 6 12 6z"/></svg>
-        <div><b>Perfekt als Weihnachtsgeschenk</b><span class="bf-an">Jetzt schon zum Bestpreis für Weihnachten sichern. Ein sinnvolles Geschenk für die Gesundheit.</span><span class="bf-aus">Ein sinnvolles Geschenk für die Gesundheit.</span></div>
+        <div><b>Perfekt als Weihnachtsgeschenk</b><span class="bf-aus">Ein sinnvolles Geschenk für die Gesundheit.</span></div>
       </div>
 
       <ul class="haken nutzen">
@@ -371,14 +370,9 @@ details p{color:var(--ink-2);padding-right:10px}
         <div class="st-zeile"><img class="st-bild" src="../../assets/lp4/st-video.jpg" alt="" width="240" height="240"><div class="st-text"><b>Videokurs</b><span>in 3 Videos</span></div><div class="st-preis"><span class="gratis">gratis</span><s>79 €</s></div></div>
         <div class="st-zeile"><img class="st-bild" src="../../assets/lp4/st-ebook.jpg" alt="" width="240" height="240"><div class="st-text"><b>E-Book</b><span>mit Plan für die ersten Wochen</span></div><div class="st-preis"><span class="gratis">gratis</span><s>34,90 €</s></div></div>
         <div class="st-zeile"><div class="st-icon"><svg aria-hidden="true"><use href="#i-wagen"/></svg></div><div class="st-text"><b>Versand</b><span>in 2 Werktagen</span></div><div class="st-preis"><span class="gratis">gratis</span><s>9,90 €</s></div></div>
-        <div class="st-zeile st-bonus bf-an"><div class="st-icon"><svg aria-hidden="true"><use href="#i-rabatt"/></svg></div><div class="st-text"><span class="etikett">Bonus</span><b>Cyber-Week-Rabatt</b><button type="button" class="code-chip" data-code-kopieren="CYBERMONDAY" title="Code kopieren">CYBERMONDAY</button></div><div class="st-preis">−190 €</div></div>
-        <div class="st-zeile st-bonus bf-an"><div class="st-icon"><svg aria-hidden="true"><use href="#i-schild"/></svg></div><div class="st-text"><span class="etikett">Bonus</span><b>Verlängerte Garantie</b><span>Rückgabe bis 15. Januar</span></div><div class="st-preis"><span class="gratis">gratis</span></div></div>
         <div class="summe">
           <div class="summe-preis bf-aus"><b>489 €</b><s>732,80 €</s></div>
-          <div class="summe-preis bf-an"><b>299 €</b><s>732,80 €</s></div>
           <span class="spar bf-aus">Sie sparen 243,80 €</span>
-          <span class="spar bf-an">Sie sparen 433,80 €</span>
-          <div class="frist bf-an"><span data-cd-text>Cyber Week endet am Freitag, 4. Dezember.</span><small>Code CYBERMONDAY an der Kasse eingeben, dann werden die 190 € abgezogen.</small></div>
         </div>
       </div>
 
@@ -396,7 +390,7 @@ details p{color:var(--ink-2);padding-right:10px}
 
       <div class="garantie">
         <svg aria-hidden="true"><use href="#i-schild"/></svg>
-        <div><b>30 Tage Geld zurück</b>Hilft er nicht, bekommen Sie den vollen Kaufpreis erstattet.<span class="bf-an"> Für Bestellungen in der Cyber Week: Rückgabe bis 15. Januar.</span><span class="only-eltern-i bf-aus"> Als Geschenk bestellt? Dann gilt die Rückgabe bis 15. Januar.</span></div>
+        <div><b>30 Tage Geld zurück</b>Hilft er nicht, bekommen Sie den vollen Kaufpreis erstattet.<span class="only-eltern-i bf-aus"> Als Geschenk bestellt? Dann gilt die Rückgabe bis 15. Januar.</span></div>
       </div>
     </div>
 
@@ -558,14 +552,9 @@ details p{color:var(--ink-2);padding-right:10px}
       <div class="st-zeile"><img class="st-bild" src="../../assets/lp4/st-video.jpg" alt="" width="240" height="240" loading="lazy"><div class="st-text"><b>Videokurs</b><span>in 3 Videos</span></div><div class="st-preis"><span class="gratis">gratis</span><s>79 €</s></div></div>
       <div class="st-zeile"><img class="st-bild" src="../../assets/lp4/st-ebook.jpg" alt="" width="240" height="240" loading="lazy"><div class="st-text"><b>E-Book</b><span>mit Plan für die ersten Wochen</span></div><div class="st-preis"><span class="gratis">gratis</span><s>34,90 €</s></div></div>
       <div class="st-zeile"><div class="st-icon"><svg aria-hidden="true"><use href="#i-wagen"/></svg></div><div class="st-text"><b>Versand</b><span>in 2 Werktagen</span></div><div class="st-preis"><span class="gratis">gratis</span><s>9,90 €</s></div></div>
-      <div class="st-zeile st-bonus bf-an"><div class="st-icon"><svg aria-hidden="true"><use href="#i-rabatt"/></svg></div><div class="st-text"><span class="etikett">Bonus</span><b>Cyber-Week-Rabatt</b><button type="button" class="code-chip" data-code-kopieren="CYBERMONDAY" title="Code kopieren">CYBERMONDAY</button></div><div class="st-preis">−190 €</div></div>
-        <div class="st-zeile st-bonus bf-an"><div class="st-icon"><svg aria-hidden="true"><use href="#i-schild"/></svg></div><div class="st-text"><span class="etikett">Bonus</span><b>Verlängerte Garantie</b><span>Rückgabe bis 15. Januar</span></div><div class="st-preis"><span class="gratis">gratis</span></div></div>
       <div class="summe">
         <div class="summe-preis bf-aus"><b>489 €</b><s>732,80 €</s></div>
-        <div class="summe-preis bf-an"><b>299 €</b><s>732,80 €</s></div>
         <span class="spar bf-aus">Sie sparen 243,80 €</span>
-        <span class="spar bf-an">Sie sparen 433,80 €</span>
-        <div class="frist bf-an"><span data-cd-text>Cyber Week endet am Freitag, 4. Dezember.</span><small>Code CYBERMONDAY an der Kasse eingeben, dann werden die 190 € abgezogen.</small></div>
       </div>
     </div>
 
@@ -582,7 +571,7 @@ details p{color:var(--ink-2);padding-right:10px}
 
     <div class="garantie">
       <svg aria-hidden="true"><use href="#i-schild"/></svg>
-      <div><b>30 Tage Geld zurück</b>Hilft er nicht, bekommen Sie den vollen Kaufpreis erstattet. Eine E-Mail genügt.<span class="bf-an"> Für Bestellungen in der Cyber Week: Rückgabe bis 15. Januar.</span><span class="only-eltern-i bf-aus"> Als Geschenk bestellt? Dann gilt die Rückgabe bis 15. Januar.</span></div>
+      <div><b>30 Tage Geld zurück</b>Hilft er nicht, bekommen Sie den vollen Kaufpreis erstattet. Eine E-Mail genügt.<span class="only-eltern-i bf-aus"> Als Geschenk bestellt? Dann gilt die Rückgabe bis 15. Januar.</span></div>
     </div>
   </div>
 </section>
@@ -617,10 +606,8 @@ details p{color:var(--ink-2);padding-right:10px}
   <div class="kl-in">
     <div class="kl-preis">
       <span class="bf-aus"><b>489 €</b><s>732,80 €</s></span>
-      <span class="bf-an"><b>299 €</b><s>732,80 €</s></span>
       <span class="spar bf-aus">Sie sparen 243,80 €</span>
-      <span class="spar bf-an">Sie sparen 433,80 €</span>
-      <span class="kl-risiko"><span class="bf-an">Code CYBERMONDAY · </span>30 Tage risikofrei testen</span>
+      <span class="kl-risiko">30 Tage risikofrei testen</span>
     </div>
     <a href="../checkout/" class="btn track-atc" tabindex="-1" data-mess-klick="kauf-leiste">Jetzt bestellen</a>
   </div>
@@ -656,23 +643,6 @@ details p{color:var(--ink-2);padding-right:10px}
   var d=new Date(),n=0;
   while(n<2){d.setDate(d.getDate()+1);var w=d.getDay();if(w!==0&&w!==6)n++;}
   try{tag.textContent=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});el.hidden=false;}catch(e){}
-})();
-
-/* Rabattaktion: Restzeit bis zum echten Ende, Cyber Week 4.12.2026 24:00 Uhr. Danach gilt der Code nicht mehr. */
-(function(){
-  if(!document.documentElement.classList.contains('bf'))return;
-  var ende=Date.parse('2026-12-05T00:00:00+01:00'),kurz=document.querySelectorAll('[data-cd]'),lang=document.querySelectorAll('[data-cd-text]');
-  function zwei(n){return (n<10?'0':'')+n;}
-  function tick(){
-    var r=Math.floor((ende-Date.now())/1000);
-    if(r<=0){kurz.forEach(function(e){e.textContent='';});lang.forEach(function(e){e.textContent='Cyber Week ist beendet.';});return;}
-    var t=Math.floor(r/86400),h=Math.floor(r%86400/3600),m=Math.floor(r%3600/60),s=r%60;
-    var uhr=zwei(h)+':'+zwei(m)+':'+zwei(s),tage=t>0?(t+(t===1?' Tag ':' Tagen ')):'';
-    kurz.forEach(function(e){e.textContent='· endet in '+tage+uhr;});
-    lang.forEach(function(e){e.innerHTML='Cyber Week endet in <span class="cd">'+tage+uhr+'</span>';});
-    setTimeout(tick,1000-(Date.now()%1000));
-  }
-  tick();
 })();
 
 /* Video: eigener Startknopf und eigene Leiste im Seitendesign */
