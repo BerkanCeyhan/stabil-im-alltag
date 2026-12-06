@@ -1,7 +1,8 @@
 /*
  * Rabattaktion: setzt die Klasse "bf" am <html>, solange eine Aktion läuft.
- * Zurzeit läuft keine Aktion. Zuletzt: Cyber Week 1.–4.12.2026 (CYBERMONDAY), davor Black Friday
- * 20.–30.11.2026 (BLACKFRIDAY). Für eine neue Aktion von/bis setzen und .bf-an-Elemente einbauen.
+ * Aktuell: Weihnachtsrabatt 6.12. 00:00 Uhr bis 24.12.2026 24:00 Uhr deutscher Zeit, Code WEIHNACHTEN
+ * (100 € auf den Gurt, 389 statt 489 €). Davor: Cyber Week 1.–4.12. (CYBERMONDAY), Black Friday
+ * 20.–30.11.2026 (BLACKFRIDAY). Enddatum ändern: hier, im lp4-Kopfskript und am Shopify-Code.
  *
  *   ?bf=1   Vorschau, zeigt die Aktion auch außerhalb des Zeitraums
  *   ?bf=0   blendet sie aus
@@ -16,8 +17,8 @@
   try {
     var b = new URLSearchParams(location.search).get('bf');
     var jetzt = Date.now();
-    var von = 0; // keine Aktion aktiv
-    var bis = 0;
+    var von = Date.parse('2026-12-06T00:00:00+01:00');
+    var bis = Date.parse('2026-12-25T00:00:00+01:00');
     if (b === '1' || (b !== '0' && jetzt >= von && jetzt < bis)) {
       document.documentElement.classList.add('bf');
     }
