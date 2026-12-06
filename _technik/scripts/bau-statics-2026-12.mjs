@@ -5,6 +5,7 @@
  *
  *   node _technik/scripts/bau-statics-2026-12.mjs            # alle
  *   node _technik/scripts/bau-statics-2026-12.mjs 03 14      # nur Motive, deren Name so beginnt
+ *   VORLAGE=weihnachten.html node _technik/scripts/bau-statics-2026-12.mjs   # Weihnachtsrabatt (w2–w7)
  *
  * Braucht Playwright. Im Repo ist es nicht installiert; PLAYWRIGHT zeigt auf eine vorhandene
  * Installation, Standard ist die aus ~/projects/wellenpuls-shop.
@@ -17,10 +18,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const PW = process.env.PLAYWRIGHT || resolve(ROOT, "../wellenpuls-shop/node_modules/playwright/index.mjs");
 const { chromium } = await import(pathToFileURL(PW).href);
 
+const VORLAGE = process.env.VORLAGE || "vorlagen.html"; // weihnachten.html für den Weihnachtsrabatt
 const only = process.argv.slice(2);
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 1500 }, deviceScaleFactor: 1 });
-await page.goto(pathToFileURL(resolve(ROOT, "assets/ads/2026-12/vorlagen.html")).href, { waitUntil: "networkidle" });
+await page.goto(pathToFileURL(resolve(ROOT, "assets/ads/2026-12", VORLAGE)).href, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(400);
 
