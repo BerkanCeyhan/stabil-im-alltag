@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Neue Konzepte mit lp5: Mechanismus, Krimi-Abend, Karussell</title>
+<!--
+  Drei neue Konzepte für die Kaltakquise, Ziel ruecken/lp5. Jedes sieht bewusst anders aus als 03-gelb und
+  als die anderen beiden, damit Meta (Andromeda) sie nicht als dieselbe Idee bündelt:
+    A  Mechanismus   Video: lp5-Nahaufnahme (wirkung.mp4) auf unscharfem Grund, weiße Untertitel, Packshot am Ende
+    B  Krimi-Abend   Video: lp5-Sofa vollflächig mit pulsierendem Gurt, Text wie in einer Instagram-Story
+    C  Karussell     6 Karten 1:1, ruhiger Redaktions-Look (Creme, Literata): Paket, Anlegen, Wirkung (Video), Plan,
+                     Christian, Garantie
+  Formate: 4:5 1080 × 1350, 9:16 1080 × 1920 (Text zwischen 280 und 1250 px), 1:1 1080 × 1080.
+  section.still wird JPG, section.film MP4 (25 fps). Bauen: VORLAGE=neu-lp5.html node _technik/scripts/bau-lp5-anzeigen.mjs
+  Ausgabe: assets/ads/2026-12/neu-lp5/
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&family=Literata:opsz,wght@7..72,700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;display:flex;flex-wrap:wrap;gap:40px;padding:40px;align-items:flex-start}
+.ad{position:relative;overflow:hidden;background:#fff;flex:0 0 auto}
+.f45{width:1080px;height:1350px}
+.f916{width:1080px;height:1920px}
+.f11{width:1080px;height:1080px}
+.szene{position:absolute;inset:0}
+.ad img{display:block;position:absolute}
+
+/* lp5-Puls, aus ruecken/lp5/index.html übernommen; Größen in % des 4:3-Rahmens */
+.puls{position:absolute;aspect-ratio:4/3;overflow:hidden}
+.puls img{left:0;top:0;width:100%;height:100%;object-fit:cover}
+.puls span{position:absolute;pointer-events:none}
+.p-muskel{top:45%;width:5%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(214,38,26,.75),rgba(214,38,26,0));mix-blend-mode:multiply;opacity:0;animation:p-muskel 2.4s ease-in-out infinite}
+.p-pad{top:65%;width:5.4%;height:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,90,.98),rgba(255,60,40,.7) 45%,rgba(255,60,40,0));mix-blend-mode:screen;opacity:.15;animation:p-pad 2.4s ease-in-out infinite,p-zit .11s linear infinite}
+.p-welle{left:29%;top:55%;width:17%;height:12%;border-radius:50%;border-top:12px solid rgba(255,72,50,.9);opacity:0;animation:p-welle 2.4s ease-out infinite}
+.f916 .p-welle{border-top-width:16px}
+.p-welle.w2{animation-delay:1.2s}
+@keyframes p-pad{0%,100%{opacity:.15}12%,55%{opacity:1}78%{opacity:.15}}
+@keyframes p-muskel{0%,100%{opacity:0}28%,60%{opacity:1}86%{opacity:0}}
+@keyframes p-welle{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translateY(-55%) scale(1.25)}}
+@keyframes p-zit{0%{transform:translateX(0)}25%{transform:translateX(3px)}75%{transform:translateX(-3px)}100%{transform:translateX(0)}}
+
+/* ═══ A Mechanismus: Untertitel wie in Reels ═══ */
+.a-grund{background:#1b1714}
+.hg{filter:blur(38px) brightness(.5) saturate(1.15)}
+.vorgeblurt .hg{filter:none} /* Bauskript liefert die Einzelbilder schon unscharf (?hg=) */
+.kap{position:absolute;left:60px;right:60px;text-align:center;font-family:"Atkinson Hyperlegible Next",sans-serif;font-weight:800;font-size:60px;line-height:1.5;color:#111}
+.f916 .kap{top:300px}
+.f45 .kap{top:70px;font-size:56px}
+.kap span{background:#fff;border-radius:16px;padding:4px 20px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.kap{animation:kap-rein .22s ease-out both}
+@keyframes kap-rein{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.a-ende{background:#f7f4ee}
+.a-ende .pack{left:50%;width:860px;margin-left:-430px;filter:drop-shadow(0 30px 40px rgba(40,30,15,.28));animation:pack-rein .5s ease-out both}
+.f916 .a-ende .pack{top:760px}
+.f45 .a-ende .pack{top:470px;width:780px;margin-left:-390px}
+@keyframes pack-rein{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.a-ende .name{position:absolute;left:0;right:0;text-align:center;font-family:"Atkinson Hyperlegible Next",sans-serif;font-weight:700;font-size:40px;color:#14233a}
+.f916 .a-ende .name{top:1440px}
+.f45 .a-ende .name{top:1110px;font-size:36px}
+.a-ende .name small{display:block;font-weight:400;font-size:32px;color:#3a4a5f;margin-top:6px}
+.a-ende .kap span{background:#14233a;color:#fff}
+
+/* ═══ B Krimi-Abend: Text wie eine Instagram-Story ═══ */
+.ig{position:absolute;left:64px;font-family:"Inter",sans-serif;font-weight:700;font-size:66px;line-height:1.52;color:#fff;letter-spacing:-.5px}
+.f916 .ig{top:300px}
+.f45 .ig{top:72px;font-size:62px}
+.ig span{background:rgba(0,0,0,.8);border-radius:12px;padding:3px 20px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ig .z{animation:z-rein .18s ease-out both}
+.ig .z1{animation-delay:.3s}.ig .z2{animation-delay:1.4s}.ig .z3{animation-delay:2.5s}
+@keyframes z-rein{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.ig-klein{position:absolute;left:64px;font-family:"Inter",sans-serif;font-weight:600;font-size:44px;line-height:1.5;color:#14233a;animation:z-rein .25s ease-out 4.2s both}
+.ig-klein span{background:rgba(255,255,255,.92);border-radius:10px;padding:5px 18px}
+.f916 .ig-klein{top:640px}
+.f45 .ig-klein{top:400px;font-size:40px}
+.zoomlang{animation:zoomlang 9.6s linear both}
+@keyframes zoomlang{from{transform:scale(1)}to{transform:scale(1.07)}}
+
+/* ═══ C Karussell: Creme, Literata ═══ */
+.karte{background:#f7f4ee;font-family:"Atkinson Hyperlegible Next",sans-serif;color:#14233a}
+.karte .kopf{position:absolute;left:64px;right:64px;top:58px}
+.karte .nr{display:inline-block;font-weight:800;font-size:26px;letter-spacing:.1em;text-transform:uppercase;color:#0b6e4f;margin-bottom:16px}
+.karte h2{font-family:"Literata",Georgia,serif;font-weight:700;font-size:62px;line-height:1.13;letter-spacing:-.6px;text-wrap:balance}
+.karte .bild{position:absolute;left:64px;right:64px;top:290px;bottom:64px;border-radius:28px;overflow:hidden;background:#fff}
+.karte .bild img{left:0;top:0;width:100%;height:100%;object-fit:cover}
+.karte .etikett{position:absolute;right:20px;bottom:20px;background:rgba(255,255,255,.95);border-radius:40px;padding:10px 22px;font-weight:700;font-size:28px;color:#14233a;box-shadow:0 4px 14px rgba(40,30,15,.18)}
+.karte .seite{position:absolute;right:64px;top:62px;font-weight:700;font-size:26px;color:#8a7f70;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<!-- ═══ A Mechanismus, 9:16 ═══ -->
+<section class="ad f916 film a-grund" data-name="a-mechanik-9x16" data-dauer="12.96">
+  <div class="szene" data-von="0" data-bis="10.4">
+    <img class="wirkung hg" src="../../lp5/wirkung-poster.jpg" alt="" style="left:-765px;top:0;width:2611px;height:1920px">
+    <img class="wirkung" src="../../lp5/wirkung-poster.jpg" alt="" style="left:0;top:600px;width:1080px;height:794px">
+    <div class="szene" data-von="0" data-bis="2.4"><p class="kap"><span>Was macht dieser Gurt eigentlich am Rücken?</span></p></div>
+    <div class="szene" data-von="2.4" data-bis="5.0"><p class="kap"><span>Innen sitzen Elektroden, direkt auf der Haut.</span></p></div>
+    <div class="szene" data-von="5.0" data-bis="7.8"><p class="kap"><span>Bei jedem Impuls spannen sich die tiefen Muskeln an der Wirbelsäule an.</span></p></div>
+    <div class="szene" data-von="7.8" data-bis="10.4"><p class="kap"><span>Und entspannen wieder. Wie bei einer Übung.</span></p></div>
+  </div>
+  <div class="szene a-ende" data-von="10.4" data-bis="99">
+    <p class="kap"><span>2-mal pro Woche 20 Minuten.</span><br><span>Im Sitzen.</span></p>
+    <img class="pack" src="../2026-11/roh/gurt-frei.png" alt="">
+    <p class="name">Wellenpuls LWS<small>30 Tage testen, Geld zurück</small></p>
+  </div>
+</section>
+
+<!-- ═══ A Mechanismus, 4:5 ═══ -->
+<section class="ad f45 film a-grund" data-name="a-mechanik-4x5" data-dauer="12.96">
+  <div class="szene" data-von="0" data-bis="10.4">
+    <img class="wirkung hg" src="../../lp5/wirkung-poster.jpg" alt="" style="left:-378px;top:0;width:1836px;height:1350px">
+    <img class="wirkung" src="../../lp5/wirkung-poster.jpg" alt="" style="left:0;top:556px;width:1080px;height:794px">
+    <div class="szene" data-von="0" data-bis="2.4"><p class="kap"><span>Was macht dieser Gurt eigentlich am Rücken?</span></p></div>
+    <div class="szene" data-von="2.4" data-bis="5.0"><p class="kap"><span>Innen sitzen Elektroden, direkt auf der Haut.</span></p></div>
+    <div class="szene" data-von="5.0" data-bis="7.8"><p class="kap"><span>Bei jedem Impuls spannen sich die tiefen Muskeln an der Wirbelsäule an.</span></p></div>
+    <div class="szene" data-von="7.8" data-bis="10.4"><p class="kap"><span>Und entspannen wieder. Wie bei einer Übung.</span></p></div>
+  </div>
+  <div class="szene a-ende" data-von="10.4" data-bis="99">
+    <p class="kap"><span>2-mal pro Woche 20 Minuten.</span><br><span>Im Sitzen.</span></p>
+    <img class="pack" src="../2026-11/roh/gurt-frei.png" alt="">
+    <p class="name">Wellenpuls LWS<small>30 Tage testen, Geld zurück</small></p>
+  </div>
+</section>
+
+<!-- ═══ B Krimi-Abend, 9:16 ═══ -->
+<section class="ad f916 film" data-name="b-krimi-9x16" data-dauer="9.6" data-t="3.6"><div class="szene">
+  <div class="puls zoomlang" style="left:-612px;top:0;width:2560px;transform-origin:45% 65%"><img src="../../lp5/sofa-hinten.jpg" alt=""><span class="p-muskel" style="left:33.2%"></span><span class="p-muskel" style="left:38.4%"></span><span class="p-welle"></span><span class="p-welle w2"></span><span class="p-pad" style="left:30.6%"></span><span class="p-pad" style="left:34.2%"></span><span class="p-pad" style="left:38.6%"></span><span class="p-pad" style="left:42.6%"></span></div>
+  <p class="ig"><span class="z z1">Sonntag, 20:15.</span><br><span class="z z2">Krimi läuft.</span><br><span class="z z3">Rücken trainiert.</span></p>
+  <p class="ig-klein"><span>20 Minuten, ganz ohne Übungen</span></p>
+</div></section>
+
+<!-- ═══ B Krimi-Abend, 4:5 ═══ -->
+<section class="ad f45 film" data-name="b-krimi-4x5" data-dauer="9.6" data-t="3.6"><div class="szene">
+  <div class="puls zoomlang" style="left:-270px;top:0;width:1800px;transform-origin:45% 65%"><img src="../../lp5/sofa-hinten.jpg" alt=""><span class="p-muskel" style="left:33.2%"></span><span class="p-muskel" style="left:38.4%"></span><span class="p-welle"></span><span class="p-welle w2"></span><span class="p-pad" style="left:30.6%"></span><span class="p-pad" style="left:34.2%"></span><span class="p-pad" style="left:38.6%"></span><span class="p-pad" style="left:42.6%"></span></div>
+  <p class="ig"><span class="z z1">Sonntag, 20:15.</span><br><span class="z z2">Krimi läuft.</span><br><span class="z z3">Rücken trainiert.</span></p>
+  <p class="ig-klein"><span>20 Minuten, ganz ohne Übungen</span></p>
+</div></section>
+
+<!-- ═══ C Karussell, 6 Karten 1:1 ═══ -->
+<section class="ad f11 still karte" data-name="c1-paket"><div class="szene">
+  <div class="kopf"><span class="nr">Wellenpuls LWS</span><h2>Sie bekommen nicht nur einen Gurt.</h2></div>
+  <span class="seite">1/6</span>
+  <div class="bild"><img src="../../lp5/paket.jpg" alt="" style="object-position:50% 60%"><span class="etikett">So begleiten wir Sie →</span></div>
+</div></section>
+
+<section class="ad f11 still karte" data-name="c2-anlegen"><div class="szene">
+  <div class="kopf"><span class="nr">Schritt 1</span><h2>Anlegen, Stärke wählen, sitzen bleiben.</h2></div>
+  <span class="seite">2/6</span>
+  <div class="bild"><img src="../../video/wellenpuls-anlegen-poster.jpg" alt="" style="object-position:50% 70%"><span class="etikett">Christian zeigt es im Video</span></div>
+</div></section>
+
+<section class="ad f11 film karte" data-name="c3-wirkung" data-dauer="6.48"><div class="szene">
+  <div class="kopf"><span class="nr">Schritt 2</span><h2>Die Impulse spannen die tiefen Rücken&shy;muskeln an.</h2></div>
+  <span class="seite">3/6</span>
+  <div class="bild"><img class="wirkung" src="../../lp5/wirkung-poster.jpg" alt="" style="object-position:50% 30%"></div>
+</div></section>
+
+<section class="ad f11 still karte" data-name="c4-plan"><div class="szene">
+  <div class="kopf"><span class="nr">Schritt 3</span><h2>Ein Plan für die ersten Wochen.</h2></div>
+  <span class="seite">4/6</span>
+  <div class="bild"><img src="../../lp5/roh/paket-gpt.jpg" alt="" style="left:-661px;top:-340px;width:1613px;height:1210px"><span class="etikett" style="top:20px;bottom:auto;left:20px;right:auto">E-Book, Checkliste, 3 Videos</span></div>
+</div></section>
+
+<section class="ad f11 still karte" data-name="c5-christian"><div class="szene">
+  <div class="kopf"><span class="nr">Schritt 4</span><h2>Fragen? Christian hilft Ihnen persönlich.</h2></div>
+  <span class="seite">5/6</span>
+  <div class="bild" style="background:#111"><img src="../../Portrait_Gruender_Christian_Senfleben.jpg" alt="" style="object-position:50% 22%"><span class="etikett">1:1 mit dem Gründer</span></div>
+</div></section>
+
+<section class="ad f11 still karte" data-name="c6-garantie"><div class="szene">
+  <div class="kopf"><span class="nr">Ohne Risiko</span><h2>30 Tage testen. Hilft er nicht, Geld zurück.</h2></div>
+  <span class="seite">6/6</span>
+  <div class="bild"><img src="../2026-11/roh/gurt-frei.png" alt="" style="object-fit:contain;left:8%;top:6%;width:84%;height:88%"></div>
+</div></section>
+
+<script>
+/* Einzelbilder von wirkung.mp4 (vom Bauskript aus dem Video gezogen): ?bilder=<file-URL des Ordners> */
+var Q = new URLSearchParams(location.search), BILDER = Q.get('bilder'), BILDER_HG = Q.get('hg') || BILDER;
+if (Q.get('hg')) document.documentElement.classList.add('vorgeblurt');
+var WIRKUNG_BILDER = 81; /* 3,24 s bei 25 fps */
+
+/* Stand einer Anzeige zum Zeitpunkt t (Sekunden). Szenen dürfen verschachtelt sein; die innere setzt ihre eigene Zeit. */
+window.zeit = async function (el, t) {
+  const warten = [];
+  const szenen = el.querySelectorAll('.szene');
+  for (const s of szenen) {
+    const von = s.dataset.von ? +s.dataset.von : 0, bis = s.dataset.bis ? +s.dataset.bis : 1e9;
+    const an = t >= von && t < bis;
+    s.style.visibility = an ? '' : 'hidden';
+    if (!an) continue;
+    const lt = t - von;
+    for (const a of s.getAnimations({ subtree: true })) { a.pause(); a.currentTime = lt * 1000; }
+    if (!BILDER) continue;
+    const n = Math.floor(lt * 25 + 1e-6) % WIRKUNG_BILDER;
+    const src = BILDER + '/' + String(n + 1).padStart(3, '0') + '.png';
+    for (const w of s.querySelectorAll(':scope > img.wirkung, :scope > .bild > img.wirkung')) {
+      const quelle = w.classList.contains('hg') ? src.replace(BILDER, BILDER_HG) : src;
+      if (w.getAttribute('src') !== quelle) { w.setAttribute('src', quelle); warten.push(w.decode()); }
+    }
+  }
+  await Promise.all(warten);
+};
+
+document.fonts.ready.then(function () {
+  document.querySelectorAll('section.ad').forEach(function (el) { window.zeit(el, +(el.dataset.t || 1.0)); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Konzept D: Text-Post im X-Look</title>
+<!--
+  Konzept D für die Kaltakquise, Ziel ruecken/lp5: Direct-Response-Text wie ein Post bei X, weißer Grund,
+  schwarzer Text. Absender ist die Marke (Logo, Name, Domain); kein erfundener Handle, keine Like- oder
+  Aufrufzahlen. Kein X-Logo.
+  Formate: 4:5 Feed (Bild), 9:16 Story (Bild), 9:16 Reel (Video, Absätze erscheinen nacheinander).
+  Bauen: VORLAGE=x-post.html node _technik/scripts/bau-lp5-anzeigen.mjs. Ausgabe: assets/ads/2026-12/x-post/
+-->
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;display:flex;flex-wrap:wrap;gap:40px;padding:40px;align-items:flex-start}
+.ad{position:relative;overflow:hidden;background:#fff;flex:0 0 auto;font-family:"Inter",system-ui,sans-serif;color:#0f1419}
+.f45{width:1080px;height:1350px}
+.f916{width:1080px;height:1920px}
+.szene{position:absolute;inset:0}
+.post{position:absolute;left:72px;right:72px}
+.f45 .post{top:50%;transform:translateY(-50%)}
+.f916 .post{top:255px}
+.f916 .kopf{margin-bottom:26px}
+.kopf{display:flex;align-items:center;gap:26px;margin-bottom:34px;position:relative}
+.ava{width:116px;height:116px;border-radius:50%;background:#eef4f0;border:1px solid #dfe6e1;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 116px}
+.ava img{width:178px;height:auto;display:block;margin-top:44px;flex:0 0 auto}
+.wer b{display:block;font-weight:700;font-size:40px;line-height:1.2;letter-spacing:-.3px}
+.wer span{display:block;font-weight:400;font-size:34px;line-height:1.25;color:#536471}
+.mehr{position:absolute;right:0;top:8px;width:46px;height:46px;color:#536471}
+.text p{font-weight:400;font-size:45px;line-height:1.38;letter-spacing:-.2px;margin-bottom:30px}
+.f916 .text p{font-size:41px;margin-bottom:22px}
+.text p:last-child{margin-bottom:0}
+.text .cta{font-weight:600}
+.emoji{font-family:"Noto Color Emoji",sans-serif}
+.leiste{display:flex;justify-content:space-between;margin-top:42px;padding:0 6px;color:#536471}
+.leiste svg{width:44px;height:44px}
+.linie{height:1px;background:#eff3f4;margin-top:34px}
+/* Reel: Absätze nacheinander */
+.film .text p,.film .leiste{animation:rein .35s ease-out both}
+.film .text p:nth-child(1){animation-delay:.2s}
+.film .text p:nth-child(2){animation-delay:3.4s}
+.film .text p:nth-child(3){animation-delay:5.8s}
+.film .text p:nth-child(4){animation-delay:9.0s}
+.film .text p:nth-child(5){animation-delay:11.0s}
+.film .leiste{animation-delay:11.0s}
+@keyframes rein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<template id="inhalt">
+  <div class="post">
+    <div class="kopf">
+      <div class="ava"><img src="../../logo_transparent.png" alt=""></div>
+      <div class="wer"><b>Stabil im Alltag</b><span>stabil-im-alltag.de</span></div>
+      <svg class="mehr" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+    </div>
+    <div class="text">
+      <p>Probleme mit dem unteren Rücken ziehen sich durch den ganzen Alltag: morgens steif aus dem Bett, beim Schuhebinden zieht es, nach dem Einkaufen will man nur noch sitzen.</p>
+      <p>Physio-Übungen sind super. Aber wer zieht die schon regelmäßig durch?</p>
+      <p>Es gibt einen Gurt, den man einfach anlegt. Elektroden schicken Impulse in die tiefen Rückenmuskeln, und die spannen sich an wie bei einer Übung.</p>
+      <p>2× pro Woche 20 Minuten. Dafür muss man nicht mal von der Couch aufstehen.</p>
+      <p class="cta">Hier klicken für mehr Infos <span class="emoji">👇</span></p>
+    </div>
+    <div class="leiste" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11.5C4 7.4 7.4 4.5 12 4.5s8 2.9 8 7-3.4 7-8 7c-1 0-2-.1-2.9-.4L5 20l1-3.6C4.7 15.1 4 13.4 4 11.5z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 4 8l3 3M4 8h11a4 4 0 0 1 4 4v1M17 19l3-3-3-3M20 16H9a4 4 0 0 1-4-4v-1"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg>
+    </div>
+    <div class="linie"></div>
+  </div>
+</template>
+
+<section class="ad f45 still" data-name="d-xpost-4x5"><div class="szene"></div></section>
+<section class="ad f916 still" data-name="d-xpost-9x16"><div class="szene"></div></section>
+<section class="ad f916 film" data-name="d-xpost-reel-9x16" data-dauer="14" data-t="13"><div class="szene"></div></section>
+
+<script>
+document.querySelectorAll('section.ad .szene').forEach(function (s) {
+  s.appendChild(document.getElementById('inhalt').content.cloneNode(true));
+});
+/* Stand einer Anzeige zum Zeitpunkt t (Sekunden), wie in neu-lp5.html */
+window.zeit = async function (el, t) {
+  for (const a of el.getAnimations({ subtree: true })) { a.pause(); a.currentTime = t * 1000; }
+};
+document.fonts.ready.then(function () {
+  document.querySelectorAll('section.ad').forEach(function (el) { window.zeit(el, +(el.dataset.t || 20)); });
+});
+</script>
+</body>
+</html>

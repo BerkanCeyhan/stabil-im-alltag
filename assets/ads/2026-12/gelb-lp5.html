@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>03-gelb in weiteren Formaten und mit den lp5-Animationen</title>
+<!--
+  Der Gewinner 03-gelb ("Schwierig zu trainieren: die tiefen Rückenmuskeln", assets/ads/2026-11/vorlagen.html #s03)
+  in weiteren Formaten und mit den beiden Animationen von ruecken/lp5:
+    - Puls: sofa-hinten.jpg mit den leuchtenden Elektroden und Muskeln (CSS wie im ersten lp5-Bild)
+    - Wirkung: assets/lp5/wirkung.mp4 (Nahaufnahme, Elektroden und tiefe Muskeln pulsieren)
+  Formate: 4:5 1080 × 1350 (Feed), 9:16 1080 × 1920 (Stories, Reels; Text zwischen 280 und 750 px, also
+  außerhalb der oberen 14 % und unteren 35 %), 1:1 1080 × 1080.
+  section.still wird als JPG gespeichert, section.film Bild für Bild als MP4 (25 fps).
+  Bauen: VORLAGE=gelb-lp5.html node _technik/scripts/bau-lp5-anzeigen.mjs. Ausgabe: assets/ads/2026-12/gelb-lp5/
+  Zeitsteuerung: window.zeit(section, sekunden) setzt Szenen, CSS-Animationen und das Wirkung-Einzelbild.
+-->
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;display:flex;flex-wrap:wrap;gap:40px;padding:40px;align-items:flex-start}
+.ad{position:relative;overflow:hidden;background:#fff;flex:0 0 auto}
+.f45{width:1080px;height:1350px}
+.f916{width:1080px;height:1920px}
+.f11{width:1080px;height:1080px}
+.szene{position:absolute;inset:0}
+.ad img{display:block;position:absolute}
+
+/* Schwarzer Block mit gelber Blockschrift, wie 03-gelb */
+.block{position:absolute;left:0;right:0;top:0;z-index:2;background:#000;color:#ffd60a;font-family:"Inter Display","Inter",sans-serif;font-weight:900;line-height:1.06;letter-spacing:-2.5px;text-transform:uppercase;white-space:nowrap}
+.block span{color:#fff}
+.f45 .block{height:590px;padding:54px 56px 0;font-size:110px}
+.f916 .block{height:800px;padding:280px 56px 0;font-size:110px}
+.f11 .block{height:470px;padding:44px 56px 0;font-size:88px}
+
+/* Bildbereich unter dem Block */
+.bereich{position:absolute;left:0;right:0;bottom:0;overflow:hidden;background:#fff}
+.f45 .bereich{top:590px}
+.f916 .bereich{top:800px}
+.f11 .bereich{top:470px}
+.bereich.dunkel{background:#000}
+
+/* Pfeil wie 03-gelb */
+svg.pfeil{position:absolute;inset:0;width:100%;height:100%;z-index:3;fill:none;stroke-linecap:round}
+svg.pfeil .rand{stroke:#000;stroke-width:30}
+svg.pfeil .kern{stroke:#ffd60a;stroke-width:20;marker-end:url(#spitze)}
+.f11 svg.pfeil .rand{stroke-width:24}
+.f11 svg.pfeil .kern{stroke-width:16}
+
+/* Film: langsamer Zoom, damit das Standbild lebt */
+.zoom{animation:zoom 3.6s linear both}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.05)}}
+
+/* lp5-Puls, aus ruecken/lp5/index.html übernommen; Größen in % des 4:3-Rahmens. Muskeln kräftiger als auf der Seite, damit der Pfeil ein sichtbares Ziel hat. */
+.puls{position:absolute;aspect-ratio:4/3;overflow:hidden}
+.puls img{left:0;top:0;width:100%;height:100%;object-fit:cover}
+.puls span{position:absolute;pointer-events:none}
+.p-muskel{top:45%;width:5%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(214,38,26,.92),rgba(214,38,26,.35) 60%,rgba(214,38,26,0));mix-blend-mode:multiply;opacity:0;animation:p-muskel 2.4s ease-in-out infinite}
+.p-pad{top:65%;width:5.4%;height:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,90,.98),rgba(255,60,40,.7) 45%,rgba(255,60,40,0));mix-blend-mode:screen;opacity:.15;animation:p-pad 2.4s ease-in-out infinite,p-zit .11s linear infinite}
+.p-welle{left:29%;top:55%;width:17%;height:12%;border-radius:50%;border-top:9px solid rgba(255,72,50,.9);opacity:0;animation:p-welle 2.4s ease-out infinite}
+.p-welle.w2{animation-delay:1.2s}
+@keyframes p-pad{0%,100%{opacity:.15}12%,55%{opacity:1}78%{opacity:.15}}
+@keyframes p-muskel{0%,100%{opacity:0}28%,60%{opacity:1}86%{opacity:0}}
+@keyframes p-welle{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translateY(-55%) scale(1.25)}}
+@keyframes p-zit{0%{transform:translateX(0)}25%{transform:translateX(3px)}75%{transform:translateX(-3px)}100%{transform:translateX(0)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><marker id="spitze" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto"><path d="M0 0l10 5-10 5 3-5z" fill="#ffd60a" stroke="#000" stroke-width="1" stroke-linejoin="round"/></marker></defs>
+</svg>
+
+<!-- ═══ Stills: 03-gelb mit Anatomie ═══ -->
+<section class="ad f916 still" data-name="g1-gelb-9x16"><div class="szene">
+  <div class="block">Schwierig zu<br>trainieren:<br><span>die tiefen<br>Rückenmuskeln</span></div>
+  <div class="bereich"><img src="../2026-11/roh/anatomie.jpg" alt="" style="left:-60px;top:20px;width:1200px;height:896px"></div>
+  <svg class="pfeil" viewBox="0 0 1080 1920"><path class="rand" d="M990 810c50 170-50 450-302 541"/><path class="kern" d="M990 810c50 170-50 450-302 541"/></svg>
+</div></section>
+
+<section class="ad f11 still" data-name="g1-gelb-1x1"><div class="szene">
+  <div class="block">Schwierig zu<br>trainieren:<br><span>die tiefen<br>Rückenmuskeln</span></div>
+  <div class="bereich"><img src="../2026-11/roh/anatomie.jpg" alt="" style="left:131px;top:0;width:817px;height:610px"></div>
+  <svg class="pfeil" viewBox="0 0 1080 1080"><path class="rand" d="M990 480c50 120-50 300-340 350"/><path class="kern" d="M990 480c50 120-50 300-340 350"/></svg>
+</div></section>
+
+<!-- ═══ Stills: 03-gelb mit dem lp5-Sofa, Elektroden und Muskeln leuchten (Zeitpunkt 1,0 s) ═══ -->
+<section class="ad f45 still" data-name="g2-sofa-4x5" data-t="1.0"><div class="szene">
+  <div class="block">Schwierig zu<br>trainieren:<br><span>die tiefen<br>Rückenmuskeln</span></div>
+  <div class="bereich"><div class="puls" style="left:14px;top:-207px;width:1350px"><img src="../../lp5/sofa-hinten.jpg" alt=""><span class="p-muskel" style="left:33.2%"></span><span class="p-muskel" style="left:38.4%"></span><span class="p-welle"></span><span class="p-welle w2"></span><span class="p-pad" style="left:30.6%"></span><span class="p-pad" style="left:34.2%"></span><span class="p-pad" style="left:38.6%"></span><span class="p-pad" style="left:42.6%"></span></div></div>
+  <svg class="pfeil" viewBox="0 0 1080 1350"><path class="rand" d="M990 600c50 120-60 290-370 325"/><path class="kern" d="M990 600c50 120-60 290-370 325"/></svg>
+</div></section>
+
+<section class="ad f916 still" data-name="g2-sofa-9x16" data-t="1.0"><div class="szene">
+  <div class="block">Schwierig zu<br>trainieren:<br><span>die tiefen<br>Rückenmuskeln</span></div>
+  <div class="bereich"><div class="puls" style="left:-123px;top:-155px;width:1700px"><img src="../../lp5/sofa-hinten.jpg" alt=""><span class="p-muskel" style="left:33.2%"></span><span class="p-muskel" style="left:38.4%"></span><span class="p-welle"></span><span class="p-welle w2"></span><span class="p-pad" style="left:30.6%"></span><span class="p-pad" style="left:34.2%"></span><span class="p-pad" style="left:38.6%"></span><span class="p-pad" style="left:42.6%"></span></div></div>
+  <svg class="pfeil" viewBox="0 0 1080 1920"><path class="rand" d="M990 810c50 160-60 420-370 520"/><path class="kern" d="M990 810c50 160-60 420-370 520"/></svg>
+</div></section>
+
+<section class="ad f11 still" data-name="g2-sofa-1x1" data-t="1.0"><div class="szene">
+  <div class="block">Schwierig zu<br>trainieren:<br><span>die tiefen<br>Rückenmuskeln</span></div>
+  <div class="bereich"><div class="puls" style="left:52px;top:-238px;width:1250px"><img src="../../lp5/sofa-hinten.jpg" alt=""><span class="p-muskel" style="left:33.2%"></span><span class="p-muskel" style="left:38.4%"></span><span class="p-welle"></span><span class="p-welle w2"></span><span class="p-pad" style="left:30.6%"></span><span class="p-pad" style="left:34.2%"></span><span class="p-pad" style="left:38.6%"></span><span class="p-pad" style="left:42.6%"></span></div></div>
+  <svg class="pfeil" viewBox="0 0 1080 1080"><path class="rand" d="M990 480c40 110-50 230-390 258"/><path class="kern" d="M990 480c40 110-50 230-390 258"/></svg>
+</div></section>
+
+<!-- ═══ Film v1: Hook + lp5-Wirkung in Schleife (3 × 3,24 s) ═══ -->
+<section class="ad f45 film" data-name="v1-wirkung-4x5" data-dauer="9.72"><div class="szene">
+  <div class="block">Schwierig zu<br>trainieren:<br><span>die tiefen<br>Rückenmuskeln</span></div>
+  <div class="bereich"><img class="wirkung" src="../../lp5/wirkung-poster.jpg" alt="" style="left:0;top:-14px;width:1080px;height:794px"></div>
+  <svg class="pfeil" viewBox="0 0 1080 1350"><path class="rand" d="M990 600c40 90-30 190-300 214"/><path class="kern" d="M990 600c40 90-30 190-300 214"/></svg>
+</div></section>
+
+<section class="ad f916 film" data-name="v1-wirkung-9x16" data-dauer="9.72"><div class="szene">
+  <div class="block">Schwierig zu<br>trainieren:<br><span>die tiefen<br>Rückenmuskeln</span></div>
+  <div class="bereich dunkel"><img class="wirkung" src="../../lp5/wirkung-poster.jpg" alt="" style="left:-58px;top:0;width:1197px;height:880px"></div>
+  <svg class="pfeil" viewBox="0 0 1080 1920"><path class="rand" d="M990 810c40 110-30 230-289 254"/><path class="kern" d="M990 810c40 110-30 230-289 254"/></svg>
+</div></section>
+
+<!-- ═══ Film v2: Hook + lp5-Puls auf dem Sofa (4 × 2,4 s) ═══ -->
+<section class="ad f45 film" data-name="v2-puls-4x5" data-dauer="9.6"><div class="szene">
+  <div class="block">Schwierig zu<br>trainieren:<br><span>die tiefen<br>Rückenmuskeln</span></div>
+  <div class="bereich"><div class="puls" style="left:14px;top:-207px;width:1350px"><img src="../../lp5/sofa-hinten.jpg" alt=""><span class="p-muskel" style="left:33.2%"></span><span class="p-muskel" style="left:38.4%"></span><span class="p-welle"></span><span class="p-welle w2"></span><span class="p-pad" style="left:30.6%"></span><span class="p-pad" style="left:34.2%"></span><span class="p-pad" style="left:38.6%"></span><span class="p-pad" style="left:42.6%"></span></div></div>
+  <svg class="pfeil" viewBox="0 0 1080 1350"><path class="rand" d="M990 600c50 120-60 290-370 325"/><path class="kern" d="M990 600c50 120-60 290-370 325"/></svg>
+</div></section>
+
+<section class="ad f916 film" data-name="v2-puls-9x16" data-dauer="9.6"><div class="szene">
+  <div class="block">Schwierig zu<br>trainieren:<br><span>die tiefen<br>Rückenmuskeln</span></div>
+  <div class="bereich"><div class="puls" style="left:-123px;top:-155px;width:1700px"><img src="../../lp5/sofa-hinten.jpg" alt=""><span class="p-muskel" style="left:33.2%"></span><span class="p-muskel" style="left:38.4%"></span><span class="p-welle"></span><span class="p-welle w2"></span><span class="p-pad" style="left:30.6%"></span><span class="p-pad" style="left:34.2%"></span><span class="p-pad" style="left:38.6%"></span><span class="p-pad" style="left:42.6%"></span></div></div>
+  <svg class="pfeil" viewBox="0 0 1080 1920"><path class="rand" d="M990 810c50 160-60 420-370 520"/><path class="kern" d="M990 810c50 160-60 420-370 520"/></svg>
+</div></section>
+
+<!-- ═══ Film v3: Problem, Lösung, Alltag (3 × 3,6 s) ═══ -->
+<section class="ad f45 film" data-name="v3-film-4x5" data-dauer="10.8">
+  <div class="szene" data-von="0" data-bis="3.6">
+    <div class="block">Schwierig zu<br>trainieren:<br><span>die tiefen<br>Rückenmuskeln</span></div>
+    <div class="bereich"><img class="zoom" src="../2026-11/roh/anatomie.jpg" alt="" style="left:31px;top:0;width:1018px;height:760px"></div>
+    <svg class="pfeil" viewBox="0 0 1080 1350"><path class="rand" d="M990 600c50 150-50 370-320 440"/><path class="kern" d="M990 600c50 150-50 370-320 440"/></svg>
+  </div>
+  <div class="szene" data-von="3.6" data-bis="7.2">
+    <div class="block">Wellenpuls<br>trainiert sie:<br><span>im Sitzen,<br>ohne Übungen</span></div>
+    <div class="bereich"><img class="wirkung" src="../../lp5/wirkung-poster.jpg" alt="" style="left:0;top:-14px;width:1080px;height:794px"></div>
+  </div>
+  <div class="szene" data-von="7.2" data-bis="99">
+    <div class="block">Zweimal<br>pro Woche<br><span>20 Minuten<br>auf dem Sofa</span></div>
+    <div class="bereich"><div class="puls" style="left:14px;top:-207px;width:1350px"><img src="../../lp5/sofa-hinten.jpg" alt=""><span class="p-muskel" style="left:33.2%"></span><span class="p-muskel" style="left:38.4%"></span><span class="p-welle"></span><span class="p-welle w2"></span><span class="p-pad" style="left:30.6%"></span><span class="p-pad" style="left:34.2%"></span><span class="p-pad" style="left:38.6%"></span><span class="p-pad" style="left:42.6%"></span></div></div>
+  </div>
+</section>
+
+<section class="ad f916 film" data-name="v3-film-9x16" data-dauer="10.8">
+  <div class="szene" data-von="0" data-bis="3.6">
+    <div class="block">Schwierig zu<br>trainieren:<br><span>die tiefen<br>Rückenmuskeln</span></div>
+    <div class="bereich"><img class="zoom" src="../2026-11/roh/anatomie.jpg" alt="" style="left:-60px;top:20px;width:1200px;height:896px"></div>
+    <svg class="pfeil" viewBox="0 0 1080 1920"><path class="rand" d="M990 810c50 170-50 450-302 541"/><path class="kern" d="M990 810c50 170-50 450-302 541"/></svg>
+  </div>
+  <div class="szene" data-von="3.6" data-bis="7.2">
+    <div class="block">Wellenpuls<br>trainiert sie:<br><span>im Sitzen,<br>ohne Übungen</span></div>
+    <div class="bereich dunkel"><img class="wirkung" src="../../lp5/wirkung-poster.jpg" alt="" style="left:-58px;top:0;width:1197px;height:880px"></div>
+  </div>
+  <div class="szene" data-von="7.2" data-bis="99">
+    <div class="block">Zweimal<br>pro Woche<br><span>20 Minuten<br>auf dem Sofa</span></div>
+    <div class="bereich"><div class="puls" style="left:-123px;top:-155px;width:1700px"><img src="../../lp5/sofa-hinten.jpg" alt=""><span class="p-muskel" style="left:33.2%"></span><span class="p-muskel" style="left:38.4%"></span><span class="p-welle"></span><span class="p-welle w2"></span><span class="p-pad" style="left:30.6%"></span><span class="p-pad" style="left:34.2%"></span><span class="p-pad" style="left:38.6%"></span><span class="p-pad" style="left:42.6%"></span></div></div>
+  </div>
+</section>
+
+<script>
+/* Einzelbilder von wirkung.mp4 (vom Bauskript aus dem Video gezogen): ?bilder=<file-URL des Ordners> */
+var BILDER = new URLSearchParams(location.search).get('bilder');
+var WIRKUNG_BILDER = 81; /* 3,24 s bei 25 fps */
+
+/* Schrift verkleinern, falls eine Zeile nicht in den Block passt */
+function einpassen() {
+  document.querySelectorAll('.block').forEach(function (b) {
+    var fs = parseFloat(getComputedStyle(b).fontSize);
+    while (b.scrollWidth > b.clientWidth + 1 && fs > 40) { fs -= 2; b.style.fontSize = fs + 'px'; }
+  });
+}
+
+/* Stand einer Anzeige zum Zeitpunkt t (Sekunden) */
+window.zeit = async function (el, t) {
+  for (const s of el.querySelectorAll('.szene')) {
+    const von = s.dataset.von ? +s.dataset.von : 0, bis = s.dataset.bis ? +s.dataset.bis : 1e9;
+    const an = t >= von && t < bis;
+    s.style.visibility = an ? 'visible' : 'hidden';
+    if (!an) continue;
+    const lt = t - von;
+    for (const a of s.getAnimations({ subtree: true })) { a.pause(); a.currentTime = lt * 1000; }
+    const w = s.querySelector('img.wirkung');
+    if (w && BILDER) {
+      const n = Math.floor(lt * 25 + 1e-6) % WIRKUNG_BILDER;
+      const src = BILDER + '/' + String(n + 1).padStart(3, '0') + '.png';
+      if (w.getAttribute('src') !== src) { w.setAttribute('src', src); await w.decode(); }
+    }
+  }
+};
+
+document.fonts.ready.then(function () {
+  einpassen();
+  /* Vorschau im Browser: jede Anzeige auf ihrem Standbild-Zeitpunkt */
+  document.querySelectorAll('section.ad').forEach(function (el) { window.zeit(el, +(el.dataset.t || 1.0)); });
+});
+</script>
+</body>
+</html>
