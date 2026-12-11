@@ -2,7 +2,8 @@
  * Rabattaktion: setzt die Klasse "bf" am <html>, solange eine Aktion läuft.
  * Aktuell: Weihnachtsrabatt 6.12. 00:00 Uhr bis 24.12.2026 24:00 Uhr deutscher Zeit, Code WEIHNACHTEN
  * (100 € auf den Gurt, 389 statt 489 €). Davor: Cyber Week 1.–4.12. (CYBERMONDAY), Black Friday
- * 20.–30.11.2026 (BLACKFRIDAY). Enddatum ändern: hier, im lp4-Kopfskript und am Shopify-Code.
+ * 20.–30.11.2026 (BLACKFRIDAY). Enddatum ändern: hier, im lp4-Kopfskript, in assets/kasse.js (AKTION,
+ * trägt den Code automatisch ein) und am Shopify-Code.
  *
  *   ?bf=1   Vorschau, zeigt die Aktion auch außerhalb des Zeitraums
  *   ?bf=0   blendet sie aus

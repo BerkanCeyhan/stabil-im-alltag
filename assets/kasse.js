@@ -19,11 +19,24 @@
  *   FUER_ALLE = true               Livegang: alle Besucher gehen zu Shopify
  *   ?kasse=shopify                 nur dieser Browser geht zu Shopify (Test), bleibt gespeichert
  *   ?kasse=alt                     Test beenden, wieder alte Kasse
+ *
+ * Rabattcode automatisch (seit 11.12.2026): Solange AKTION laeuft, geht die Weiterleitung
+ * ueber Shopifys Rabattlink /discount/<CODE>?redirect=/pages/kasse?... Shopify setzt dabei
+ * das Cookie discount_code, und die Kasse zieht den Code ohne Eingabe ab. Getestet am
+ * 11.12.2026: Kasse zeigt "Rabattcode WEIHNACHTEN (-100,00 EUR)", Gesamt 389,00 EUR.
+ * Die Kundin kann den Code an der Kasse weiterhin selbst eingeben oder entfernen.
+ * Zeitraum wie in assets/aktion.js; wer das Enddatum aendert, aendert es auch hier.
+ *   ?code=0                        ohne automatischen Code weiterleiten (Test)
  */
 (function () {
   var FUER_ALLE = true;
   var BRUECKE = 'https://kasse.stabil-im-alltag.de/pages/kasse';
   var KEY = 'sia_kasse';
+  var AKTION = {
+    code: 'WEIHNACHTEN',
+    von: Date.parse('2026-12-06T00:00:00+01:00'),
+    bis: Date.parse('2026-12-25T00:00:00+01:00')
+  };
 
   var p = new URLSearchParams(location.search);
   var k = (p.get('kasse') || '').toLowerCase();
@@ -61,6 +74,14 @@
     if (v) ziel.searchParams.set(n, v);
   });
   try { if (document.referrer) ziel.searchParams.set('seite', new URL(document.referrer).pathname); } catch (e) {}
+
+  // Rabattcode automatisch: Umweg ueber /discount/<CODE>, danach weiter zur Bruecke.
+  var jetzt = Date.now();
+  if (AKTION.code && p.get('code') !== '0' && jetzt >= AKTION.von && jetzt < AKTION.bis) {
+    var rabatt = new URL('/discount/' + encodeURIComponent(AKTION.code), ziel.origin);
+    rabatt.searchParams.set('redirect', ziel.pathname + ziel.search);
+    ziel = rabatt;
+  }
 
   document.documentElement.style.visibility = 'hidden';
   location.replace(ziel.toString());
