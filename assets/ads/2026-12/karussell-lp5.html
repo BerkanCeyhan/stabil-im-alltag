@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Karussell lp5: Direct Response, 8 Karten</title>
+<!--
+  Ersetzt das Karussell „Erste Woche“ (c-erste-woche-lp5). Aufbau wie eine Direct-Response-Anzeige, eine Aussage pro Karte:
+    1 Hook mit Mechanismus (Video: wirkung.mp4, Muskeln und Impulse beschriftet)
+    2 Kennen Sie das?   3 Was dahintersteckt   4 So wirkt der Wellenpuls   5 2-mal 20 Minuten im Sitzen
+    6 Anders als TENS und EMS-Gürtel   7 Bewertungen   8 Angebot: 30 Tage testen
+  Alle Aussagen stammen von ruecken/lp5/. Bilder immer ganz gezeigt, kein Ausschnitt in Mockups.
+  Format 1:1, 1080 × 1080. section.still wird JPG, section.film MP4 (25 fps).
+  Bauen: VORLAGE=karussell-lp5.html node _technik/scripts/bau-lp5-anzeigen.mjs   Ausgabe: assets/ads/2026-12/karussell-lp5/
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;display:flex;flex-wrap:wrap;gap:40px;padding:40px;align-items:flex-start}
+.ad{position:relative;overflow:hidden;flex:0 0 auto;width:1080px;height:1080px;background:#fff;color:#14233a;font-family:"Figtree",sans-serif}
+.szene{position:absolute;inset:0}
+.ad img{display:block;position:absolute}
+.dunkel{background:#14233a;color:#fff}
+
+.marke{position:absolute;left:64px;top:56px;font-weight:800;font-size:24px;letter-spacing:.14em;color:#0b6e4f}
+.dunkel .marke{color:#8fd8b8}
+.seite{position:absolute;right:64px;top:56px;font-weight:700;font-size:24px;color:#8a94a3;letter-spacing:.04em}
+.dunkel .seite{color:#8496b0}
+.weiter{position:absolute;right:56px;bottom:56px;width:88px;height:88px;border-radius:50%;background:#14233a;color:#fff;font-size:46px;font-weight:800;line-height:88px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.dunkel .weiter{background:#fff;color:#14233a;box-shadow:none}
+
+h2{position:absolute;left:64px;right:64px;top:112px;font-weight:800;font-size:70px;line-height:1.1;letter-spacing:-1.2px;text-wrap:balance}
+h2 em{font-style:normal;color:#8fd8b8}
+mark{background:linear-gradient(transparent 60%,#bfe6d3 60%);color:inherit;padding:0 4px;margin:0 -4px}
+
+/* 1 Hook */
+.k1 h2{font-size:62px;top:104px}
+.k1 .bild{position:absolute;left:64px;top:336px;width:952px;height:700px;border-radius:24px;overflow:hidden;background:#000}
+.k1 .bild img{left:0;top:0;width:100%;height:100%}
+.chip{position:absolute;background:#fff;color:#14233a;font-weight:800;font-size:28px;padding:10px 22px;border-radius:40px;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap}
+.chip::before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;background:#e2402d;margin-right:12px;vertical-align:2px}
+.k1 .weiter{right:36px;bottom:20px}
+
+/* 2 Kennen Sie das? */
+.liste{position:absolute;left:64px;right:64px;top:300px;list-style:none}
+.liste li{position:relative;padding-left:92px;font-size:46px;line-height:1.25;font-weight:700;margin-bottom:46px}
+.liste li::before{content:"✓";position:absolute;left:0;top:-2px;width:62px;height:62px;border-radius:50%;background:#0b6e4f;color:#fff;font-size:38px;line-height:62px;text-align:center}
+.fuss{position:absolute;left:64px;right:180px;bottom:76px;font-size:40px;font-weight:800;color:#0b6e4f}
+
+/* 3 Was dahintersteckt */
+.text{position:absolute;left:64px;right:64px;font-size:42px;line-height:1.35;color:#2e3d52}
+.text p{margin-bottom:28px}
+
+/* 4 Mechanismus */
+.schritte{position:absolute;left:64px;right:64px;top:350px;list-style:none;counter-reset:s}
+.schritte li{position:relative;padding-left:100px;font-size:44px;line-height:1.3;font-weight:700;margin-bottom:52px;counter-increment:s;text-wrap:balance}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:-4px;width:68px;height:68px;border-radius:50%;border:4px solid #0b6e4f;color:#0b6e4f;font-size:38px;font-weight:800;line-height:60px;text-align:center}
+.hinweis{position:absolute;left:64px;right:200px;bottom:66px;font-size:26px;line-height:1.35;color:#6b7686}
+
+/* 5 Anwendung */
+.unter{position:absolute;left:64px;right:64px;font-size:36px;line-height:1.35;color:#2e3d52}
+.foto{border-radius:24px;object-fit:contain}
+
+/* 6 Vergleich */
+.vgl{position:absolute;left:64px;right:64px;top:300px}
+.vgl .z{display:flex;align-items:center;gap:32px;border-radius:22px;background:#f1f3f6;padding:30px 36px;margin-bottom:24px}
+.vgl .z b{flex:0 0 260px;font-size:40px;font-weight:800}
+.vgl .z span{font-size:36px;line-height:1.3;color:#5b6676}
+.vgl .z i{flex:0 0 56px;height:56px;border-radius:50%;font-style:normal;font-weight:800;font-size:32px;line-height:56px;text-align:center;background:#d5dae1;color:#5b6676}
+.vgl .z.ja{background:#e6f4ed;border:4px solid #0b6e4f}
+.vgl .z.ja span{color:#14233a;font-weight:700}
+.vgl .z.ja i{background:#0b6e4f;color:#fff}
+
+/* 7 Bewertungen */
+.note{position:absolute;left:64px;top:110px;display:flex;align-items:baseline;gap:28px}
+.note b{font-size:150px;font-weight:800;letter-spacing:-4px;line-height:1}
+.note span{font-size:62px;color:#f2a900;letter-spacing:4px}
+.note-unter{position:absolute;left:64px;top:290px;font-size:36px;font-weight:700;color:#2e3d52}
+.zitat{position:absolute;left:64px;right:64px;background:#f1f3f6;border-radius:22px;padding:34px 40px}
+.zitat p{font-size:38px;line-height:1.32;font-weight:700}
+.zitat small{display:block;margin-top:14px;font-size:28px;color:#6b7686}
+.stand{position:absolute;left:64px;bottom:72px;font-size:24px;color:#8a94a3}
+
+/* 8 Angebot */
+.k8 h2{font-size:64px}
+.k8 .paket{left:50%;top:296px;width:688px;height:516px;margin-left:-344px;border-radius:22px}
+.inhalt{position:absolute;left:64px;right:64px;top:836px;text-align:center;font-size:32px;line-height:1.35;color:#c9d3e0}
+.knopf{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);background:#8fd8b8;color:#14233a;font-weight:800;font-size:40px;padding:20px 54px;border-radius:60px;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- 1 Hook mit Mechanismus -->
+<section class="ad film dunkel k1" data-name="k1-hook" data-dauer="6.48" data-t="0.7"><div class="szene">
+  <span class="marke">WELLENPULS LWS</span><span class="seite">1/8</span>
+  <h2>Sie sitzt auf dem Sofa. <em>Ihre tiefen Rückenmuskeln trainieren trotzdem.</em></h2>
+  <div class="bild">
+    <img class="wirkung" src="../../lp5/wirkung-poster.jpg" alt="">
+    <span class="chip" style="left:592px;top:52px">Tiefe Rückenmuskeln</span>
+    <span class="chip" style="left:120px;top:566px">Impulse aus dem Gurt</span>
+  </div>
+  <span class="weiter">→</span>
+</div></section>
+
+<!-- 2 Kennen Sie das? -->
+<section class="ad still k2" data-name="k2-kennen"><div class="szene">
+  <span class="marke">WELLENPULS LWS</span><span class="seite">2/8</span>
+  <h2>Kennen Sie das?</h2>
+  <ul class="liste">
+    <li>Morgens steif, erst einmal vorsichtig aufstehen</li>
+    <li>Nach dem Sitzen oder Stehen zieht es tief unten im Rücken</li>
+    <li>Übungen helfen kurz, aber im Alltag fehlt die Zeit</li>
+  </ul>
+  <p class="fuss">Was viele nicht wissen →</p>
+  <span class="weiter">→</span>
+</div></section>
+
+<!-- 3 Was dahintersteckt -->
+<section class="ad still k3" data-name="k3-muskeln"><div class="szene">
+  <span class="marke">WELLENPULS LWS</span><span class="seite">3/8</span>
+  <h2>Den Rücken halten vor allem die <mark>tiefen Muskeln</mark> an der Wirbelsäule.</h2>
+  <div class="text" style="top:420px">
+    <p>Im Alltag werden sie kaum gefordert.</p>
+    <p>Und mit Übungen lassen sie sich schwer gezielt trainieren, weil man sie nicht bewusst anspannen kann.</p>
+  </div>
+  <p class="fuss">Genau dort setzt der Wellenpuls an →</p>
+  <span class="weiter">→</span>
+</div></section>
+
+<!-- 4 So wirkt der Wellenpuls -->
+<section class="ad still k4" data-name="k4-wirkung"><div class="szene">
+  <span class="marke">WELLENPULS LWS</span><span class="seite">4/8</span>
+  <h2>Der Wellenpuls spannt diese Muskeln <mark>für Sie</mark> an.</h2>
+  <ol class="schritte">
+    <li>Elektroden im Gurt liegen am unteren Rücken direkt auf der Haut.</li>
+    <li>Jeder Impuls spannt den Muskel an.</li>
+    <li>Dann entspannt er wieder. Wie bei einer Übung.</li>
+  </ol>
+  <p class="hinweis">NMES-Technologie, seit Jahrzehnten in Kliniken und Rehazentren genutzt, beispielsweise nach Operationen.</p>
+  <span class="weiter">→</span>
+</div></section>
+
+<!-- 5 2-mal 20 Minuten im Sitzen -->
+<section class="ad still k5" data-name="k5-sitzen"><div class="szene">
+  <span class="marke">WELLENPULS LWS</span><span class="seite">5/8</span>
+  <h2>2-mal pro Woche 20&nbsp;Minuten. <mark>Im Sitzen.</mark></h2>
+  <p class="unter" style="top:300px">Anfeuchten, anlegen, Stärke wählen. Nach 20 Minuten schaltet er sich selbst ab.</p>
+  <img class="foto" src="../../lp5/sofa-hinten.jpg" alt="" style="left:125px;top:410px;width:830px;height:620px">
+  <span class="weiter">→</span>
+</div></section>
+
+<!-- 6 Anders als TENS und EMS-Gürtel -->
+<section class="ad still k6" data-name="k6-vergleich"><div class="szene">
+  <span class="marke">WELLENPULS LWS</span><span class="seite">6/8</span>
+  <h2>Anders als TENS und EMS-Gürtel.</h2>
+  <div class="vgl">
+    <div class="z"><i>✕</i><b>TENS</b><span>überdeckt Schmerzen für ein paar Stunden</span></div>
+    <div class="z"><i>✕</i><b>EMS-Gürtel</b><span>aus der Werbung, gemacht für Bauch und Beine</span></div>
+    <div class="z ja"><i>✓</i><b>Wellenpuls</b><span>trainiert die tiefen Muskeln am unteren Rücken, auch im Sitzen</span></div>
+  </div>
+  <span class="weiter">→</span>
+</div></section>
+
+<!-- 7 Bewertungen -->
+<section class="ad still k7" data-name="k7-bewertungen"><div class="szene">
+  <span class="seite">7/8</span>
+  <div class="note"><b>5,0</b><span>★★★★★</span></div>
+  <p class="note-unter">30 Bewertungen bei Google</p>
+  <div class="zitat" style="top:380px"><p>„So lässt es sich bequem von Zuhause den Rücken trainieren, einfach auf der Couch“</p><small>Talea H.</small></div>
+  <div class="zitat" style="top:640px"><p>„Ich benutze den Gürtel seit über einem Jahr regelmäßig und ich bin richtig begeistert.“</p><small>Andrea O.</small></div>
+  <p class="stand">Stand Oktober 2026</p>
+  <span class="weiter">→</span>
+</div></section>
+
+<!-- 8 Angebot -->
+<section class="ad still dunkel k8" data-name="k8-angebot"><div class="szene">
+  <span class="marke">WELLENPULS LWS</span><span class="seite">8/8</span>
+  <h2>30 Tage testen. <em>Hilft er nicht, Geld zurück.</em></h2>
+  <img class="paket" src="../../lp5/roh/paket-gpt.jpg" alt="">
+  <p class="inhalt">Mit E-Book, Checkliste, 3 Videos und 1:1 mit Gründer Christian</p>
+  <span class="knopf">Jetzt ansehen →</span>
+</div></section>
+
+<script>
+/* Einzelbilder von wirkung.mp4 (vom Bauskript aus dem Video gezogen): ?bilder=<file-URL des Ordners> */
+var Q = new URLSearchParams(location.search), BILDER = Q.get('bilder');
+var WIRKUNG_BILDER = 81; /* 3,24 s bei 25 fps */
+
+/* Stand einer Anzeige zum Zeitpunkt t (Sekunden) */
+window.zeit = async function (el, t) {
+  const warten = [];
+  for (const s of el.querySelectorAll('.szene')) {
+    for (const a of s.getAnimations({ subtree: true })) { a.pause(); a.currentTime = t * 1000; }
+    if (!BILDER) continue;
+    const n = Math.floor(t * 25 + 1e-6) % WIRKUNG_BILDER;
+    const src = BILDER + '/' + String(n + 1).padStart(3, '0') + '.png';
+    for (const w of s.querySelectorAll(':scope > .bild > img.wirkung')) {
+      if (w.getAttribute('src') !== src) { w.setAttribute('src', src); warten.push(w.decode()); }
+    }
+  }
+  await Promise.all(warten);
+};
+
+document.fonts.ready.then(function () {
+  document.querySelectorAll('section.ad').forEach(function (el) { window.zeit(el, +(el.dataset.t || 1.0)); });
+});
+</script>
+</body>
+</html>
