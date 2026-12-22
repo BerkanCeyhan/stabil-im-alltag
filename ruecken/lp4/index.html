@@ -656,15 +656,6 @@ details p{color:var(--ink-2);padding-right:10px}
   });
 })();
 
-/* Voraussichtliches Lieferdatum: heute + 2 Werktage, Wochenende übersprungen */
-(function(){
-  var el=document.getElementById('liefer'),tag=document.getElementById('liefer-tag');
-  if(!el||!tag)return;
-  var d=new Date(),n=0;
-  while(n<2){d.setDate(d.getDate()+1);var w=d.getDay();if(w!==0&&w!==6)n++;}
-  try{tag.textContent=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});el.hidden=false;}catch(e){}
-})();
-
 /* Weihnachtsrabatt: bis 24.12.2026 24:00 Uhr. Mehr als zwei Tage vorher nur das Datum, danach die Restzeit. Danach gilt der Code nicht mehr. */
 (function(){
   if(!document.documentElement.classList.contains('bf'))return;
@@ -727,6 +718,7 @@ details p{color:var(--ink-2);padding-right:10px}
   upd();
 })();
 </script>
+<script src="../../assets/lieferdatum.js"></script>
 <script src="../../assets/messung.js" data-seite="lp4" defer></script>
 <script src="../../assets/consent.js" defer></script>
 </body>
