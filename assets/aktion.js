@@ -9,7 +9,7 @@
  * assets/kasse.js (trägt den Code an der Kasse ein) und an den Codes in Shopify.
  *
  * Neujahr zeigen nur Seiten, die Texte dafür haben. Sie laden das Skript mit data-neujahr:
- *   data-neujahr="ab-beginn"   ab 25.12. (lp4, lp5)
+ *   data-neujahr="ab-beginn"   ab 25.12. (lp4, lp5, adv/2, adv/3, tens-oder-ems)
  *   data-neujahr="sofort"      Neujahrsseiten, auch schon vor dem 25.12. (lp6, lp7)
  * Ohne das Attribut endet die Anzeige mit Weihnachten.
  *

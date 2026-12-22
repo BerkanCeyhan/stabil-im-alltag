@@ -8,20 +8,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../../../assets/logo_transparent.png">
   <link rel="apple-touch-icon" href="../../../assets/logo_transparent.png">
-  <script src="../../../assets/aktion.js?v=2"></script>
+  <script src="../../../assets/aktion.js?v=2" data-neujahr="ab-beginn"></script>
   <script src="../../../assets/preistest.js"></script>
   <style>
-    /* Rabattaktion (assets/aktion.js setzt .bf am <html>; jetzt Weihnachtsrabatt bis 24.12.2026) */
+    /* Rabattaktion (assets/aktion.js setzt .bf am <html>; Weihnachten bis 24.12., Neujahr 25.12. bis 31.01.) */
     .bf-an{display:none!important}
     .bf .bf-an{display:block!important}
     .bf span.bf-an{display:inline!important}
     .bf .bf-aus{display:none!important}
+    html:not(.a-weihnachten) .nur-wn{display:none!important}
+    html:not(.a-neujahr) .nur-nj{display:none!important}
     .bf-hinweis{background:#f3f8f5;border:1px solid #cfe1d7;border-left:5px solid #123f30;border-radius:8px;padding:16px 18px;margin:26px 0;font-family:"Libre Franklin",system-ui,sans-serif;font-size:16px;line-height:1.55;color:#1E2D3A}
     .bf-hinweis strong{display:block;font-size:15px;margin-bottom:6px}
     .bf-hinweis p{margin:0!important;font-size:16px!important;font-family:inherit!important}
     .bf-hinweis .code{font-weight:800;letter-spacing:.04em;white-space:nowrap}
     .bf-hinweis .flocke{width:15px;height:15px;vertical-align:-2px;margin-right:6px;color:#123f30}
     .al-text .flocke{width:13px;height:13px;vertical-align:-1px;margin-right:4px;color:#123f30}
+    .a-neujahr .bf-hinweis{background:#f3f6fa;border-color:#cdd8e6;border-left-color:#14233a}
     /* Alter Preistest, beendet: .p-a ist immer sichtbar (assets/preistest.js) */
     .v-rabatt .p-a{display:none!important}
     html:not(.v-rabatt) .p-b{display:none!important}
@@ -810,8 +813,9 @@
       <p>Der Hersteller gibt eine 30-Tage-Geld-zurück-Garantie. Wenn Sie in den ersten 30 Tagen merken, dass es nichts für Sie ist, schicken Sie ihn zurück und bekommen Ihr Geld.</p>
 
       <div class="bf-hinweis bf-an">
-        <strong><svg class="flocke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 12L12.0 2.0M12.0 5.5L14.1 3.0M12.0 5.5L9.9 3.0M12 12L3.3 7.0M6.4 8.8L5.3 5.7M6.4 8.8L3.2 9.3M12 12L3.3 17.0M6.4 15.2L3.2 14.7M6.4 15.2L5.3 18.3M12 12L12.0 22.0M12.0 18.5L9.9 21.0M12.0 18.5L14.1 21.0M12 12L20.7 17.0M17.6 15.3L18.7 18.3M17.6 15.3L20.8 14.7M12 12L20.7 7.0M17.6 8.8L20.8 9.3M17.6 8.8L18.7 5.7"/></svg>Hinweis von Stabil im Alltag: Weihnachtsrabatt bis 24. Dezember</strong>
-        <p>Bis 24. Dezember gibt es 100 Euro Rabatt. Der Code <span class="code">WEIHNACHTEN</span> ist an der Kasse schon eingetragen, dann kostet der Wellenpuls LWS 389 statt 489 Euro. Bestellungen aus der Aktion können Sie mindestens bis 15. Januar zurückgeben.</p>
+        <strong><span class="nur-wn"><svg class="flocke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 12L12.0 2.0M12.0 5.5L14.1 3.0M12.0 5.5L9.9 3.0M12 12L3.3 7.0M6.4 8.8L5.3 5.7M6.4 8.8L3.2 9.3M12 12L3.3 17.0M6.4 15.2L3.2 14.7M6.4 15.2L5.3 18.3M12 12L12.0 22.0M12.0 18.5L9.9 21.0M12.0 18.5L14.1 21.0M12 12L20.7 17.0M17.6 15.3L18.7 18.3M17.6 15.3L20.8 14.7M12 12L20.7 7.0M17.6 8.8L20.8 9.3M17.6 8.8L18.7 5.7"/></svg></span>Hinweis von Stabil im Alltag: <span class="nur-wn">Weihnachtsrabatt bis 24. Dezember</span><span class="nur-nj">Neujahrsrabatt bis 31. Januar</span></strong>
+        <p class="nur-wn">Bis 24. Dezember gibt es 100 Euro Rabatt. Der Code <span class="code">WEIHNACHTEN</span> ist an der Kasse schon eingetragen, dann kostet der Wellenpuls LWS 389 statt 489 Euro. Bestellungen aus der Aktion können Sie mindestens bis 15. Januar zurückgeben.</p>
+        <p class="nur-nj">Bis 31. Januar gibt es 100 Euro Rabatt. Der Code <span class="code">NEUJAHR</span> ist an der Kasse schon eingetragen, dann kostet der Wellenpuls LWS 389 statt 489 Euro. Bestellungen aus der Aktion können Sie mindestens bis 15. Februar zurückgeben.</p>
       </div>
 
       <h2>Was ich Ihnen noch mitgeben will</h2>
@@ -835,7 +839,7 @@
     <!-- ═══ CTA ═══ -->
     <div class="cta-final" data-mess="cta-ende">
       <a href="../../lp4/" class="btn-primary track-lead" data-mess-klick="cta-ende">Hier können Sie den Wellenpuls LWS ansehen und 30 Tage testen</a>
-      <div class="cta-terms"><span class="bf-aus">489 € · kostenloser Versand · 30 Tage Geld zurück · Lieferung in der Regel in <span data-lieferzeit>3 bis 5 Werktagen</span></span><span class="bf-an">Weihnachtsrabatt bis 24.12.: 389 € statt 489 € mit dem Code WEIHNACHTEN · kostenloser Versand · Rückgabe mindestens bis 15. Januar · Lieferung in der Regel in <span data-lieferzeit>3 bis 5 Werktagen</span></span></div>
+      <div class="cta-terms"><span class="bf-aus">489 € · kostenloser Versand · 30 Tage Geld zurück · Lieferung in der Regel in <span data-lieferzeit>3 bis 5 Werktagen</span></span><span class="bf-an"><span class="nur-wn">Weihnachtsrabatt bis 24.12.: 389 € statt 489 € mit dem Code WEIHNACHTEN</span><span class="nur-nj">Neujahrsrabatt bis 31.01.: 389 € statt 489 € mit dem Code NEUJAHR</span> · kostenloser Versand · Rückgabe mindestens bis <span class="nur-wn">15. Januar</span><span class="nur-nj">15. Februar</span> · Lieferung in der Regel in <span data-lieferzeit>3 bis 5 Werktagen</span></span></div>
     </div>
 
 
@@ -866,7 +870,7 @@
 
 <div class="angebot-leiste" id="angebot-leiste" aria-hidden="true">
   <div class="al-in">
-    <div class="al-text"><strong>Wellenpuls LWS</strong><span class="bf-aus">30 Tage zu Hause testen</span><span class="bf-an"><svg class="flocke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 12L12.0 2.0M12.0 5.5L14.1 3.0M12.0 5.5L9.9 3.0M12 12L3.3 7.0M6.4 8.8L5.3 5.7M6.4 8.8L3.2 9.3M12 12L3.3 17.0M6.4 15.2L3.2 14.7M6.4 15.2L5.3 18.3M12 12L12.0 22.0M12.0 18.5L9.9 21.0M12.0 18.5L14.1 21.0M12 12L20.7 17.0M17.6 15.3L18.7 18.3M17.6 15.3L20.8 14.7M12 12L20.7 7.0M17.6 8.8L20.8 9.3M17.6 8.8L18.7 5.7"/></svg>Weihnachtsrabatt: 100 € bis 24.12.</span></div>
+    <div class="al-text"><strong>Wellenpuls LWS</strong><span class="bf-aus">30 Tage zu Hause testen</span><span class="bf-an nur-wn"><svg class="flocke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 12L12.0 2.0M12.0 5.5L14.1 3.0M12.0 5.5L9.9 3.0M12 12L3.3 7.0M6.4 8.8L5.3 5.7M6.4 8.8L3.2 9.3M12 12L3.3 17.0M6.4 15.2L3.2 14.7M6.4 15.2L5.3 18.3M12 12L12.0 22.0M12.0 18.5L9.9 21.0M12.0 18.5L14.1 21.0M12 12L20.7 17.0M17.6 15.3L18.7 18.3M17.6 15.3L20.8 14.7M12 12L20.7 7.0M17.6 8.8L20.8 9.3M17.6 8.8L18.7 5.7"/></svg>Weihnachtsrabatt: 100 € bis 24.12.</span><span class="bf-an nur-nj">Neujahrsrabatt: 100 € bis 31.01.</span></div>
     <a href="../../lp4/" class="al-btn track-lead" data-mess-klick="leiste">Mehr Informationen</a>
   </div>
 </div>
