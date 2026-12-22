@@ -7,7 +7,7 @@
  * aus dem Osterdatum berechnet, die Liste muss also nicht jedes Jahr gepflegt werden.
  *
  * Schreibt das Datum in #liefer-tag und blendet #liefer ein. Gibt es #liefer-fest (Text ohne Datum),
- * wird es dafür ausgeblendet. Test: window.SIA_lieferdatum(new Date(2026, 11, 23)).
+ * wird es dafür ausgeblendet. Mit data-werktage="3-5" an #liefer steht dort eine Spanne statt eines Tages. Test: window.SIA_lieferdatum(new Date(2026, 11, 23)).
  */
 (function () {
   var WERKTAGE = 2;
@@ -35,9 +35,9 @@
     });
   }
 
-  function lieferdatum(start) {
+  function lieferdatum(start, tage) {
     var d = new Date(start.getFullYear(), start.getMonth(), start.getDate(), 12), n = 0;
-    while (n < WERKTAGE) { d.setDate(d.getDate() + 1); if (!frei(d)) n++; }
+    while (n < (tage || WERKTAGE)) { d.setDate(d.getDate() + 1); if (!frei(d)) n++; }
     return d;
   }
   window.SIA_lieferdatum = lieferdatum;
@@ -45,7 +45,12 @@
   var el = document.getElementById('liefer'), tag = document.getElementById('liefer-tag');
   if (!el || !tag) return;
   try {
-    tag.textContent = lieferdatum(new Date()).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+    var spanne = (el.getAttribute('data-werktage') || '').match(/^(\d+)-(\d+)$/);
+    tag.textContent = spanne
+      ? [spanne[1], spanne[2]].map(function (n) {
+          return lieferdatum(new Date(), +n).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
+        }).join(' und dem ')
+      : lieferdatum(new Date()).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
     el.hidden = false;
     var fest = document.getElementById('liefer-fest');
     if (fest) fest.hidden = true;
