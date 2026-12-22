@@ -3,10 +3,10 @@
  * Texte und berechnete Liefertermine überall. In Shopify steht dieselbe Angabe noch an der
  * Versandart (Kasse) und in der Versandrichtlinie.
  *
- * Texte:   <span data-lieferzeit>3 bis 5 Werktagen</span>            wird "VON bis BIS Werktagen"
- *          <span data-lieferzeit="werktage">3 bis 5 Werktage</span>  wird "VON bis BIS Werktage"
+ * Texte:   <span data-lieferzeit>2 bis 3 Werktagen</span>            wird "VON bis BIS Werktagen"
+ *          <span data-lieferzeit="werktage">2 bis 3 Werktage</span>  wird "VON bis BIS Werktage"
  *          window.SIA_lieferzeit                                     für Texte, die ein Skript baut
- * Termine: #liefer-tag bekommt "29. Dezember und dem 4. Januar", #liefer wird eingeblendet und
+ * Termine: #liefer-tag bekommt "28. Dezember und dem 29. Dezember", #liefer wird eingeblendet und
  *          #liefer-fest (Text ohne Datum) dafür ausgeblendet.
  *
  * Nicht als Werktag zählen Samstag, Sonntag, die bundesweiten Feiertage, Fronleichnam und
@@ -15,7 +15,7 @@
  * Test: window.SIA_lieferdatum(new Date(2026, 11, 23), 3)
  */
 (function () {
-  var VON = 3, BIS = 5;
+  var VON = 2, BIS = 3;
   var FEST = ['1-1', '1-6', '5-1', '10-3', '11-1', '12-24', '12-25', '12-26', '12-31'];
   // Abstand zum Ostersonntag: Karfreitag, Ostermontag, Himmelfahrt, Pfingstmontag, Fronleichnam
   var BEWEGLICH = [-2, 1, 39, 50, 60];
