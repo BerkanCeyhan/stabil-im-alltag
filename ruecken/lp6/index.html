@@ -182,10 +182,10 @@ sup{font-size:.7em;line-height:0}
 .summe{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px;border-top:2px solid var(--ink);background:var(--wash)}
 .bf .bf-aus{display:none!important}
 html:not(.bf) .bf-an{display:none!important}
-.summe-preis{display:flex;flex-wrap:nowrap;align-items:baseline;gap:clamp(6px,2.4vw,12px);white-space:nowrap}
-.summe-preis b{font-family:var(--head);font-size:clamp(33px,10.8vw,44px);line-height:1}
-.summe-preis small{font-size:clamp(13px,4vw,16px);color:var(--ink-2)}
-.summe-preis s{font-size:clamp(16px,5.1vw,21px);font-weight:600;text-decoration-color:#d2372c;text-decoration-thickness:2px}
+.summe-preis{display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(12px,4vw,18px);white-space:nowrap}
+.summe-preis b{font-family:var(--head);font-size:clamp(46px,15vw,60px);line-height:1}
+.summe-preis small{font-size:clamp(14px,4.2vw,17px);line-height:1.2;color:var(--ink-2)}
+.summe-preis s{display:block;font-size:clamp(21px,6.6vw,27px);line-height:1.15;font-weight:600;text-decoration-color:#d2372c;text-decoration-thickness:2px}
 .spar{display:inline-block;background:#ffd60a;color:#000;font-weight:700;font-size:16px;border-radius:6px;padding:5px 11px;white-space:nowrap}
 .spar-gross{width:100%;background:#ffd60a;color:#000;border-radius:10px;padding:10px 6px 11px;text-align:center;font-size:clamp(12.5px,3.6vw,15px);line-height:1.3}
 .spar-gross b{display:block;white-space:nowrap;font-family:var(--head);font-size:clamp(23px,7.4vw,28px);line-height:1.15}
@@ -320,7 +320,7 @@ details p{color:var(--ink-2);padding-right:10px}
 .kl-preis .spar{font-size:14px;padding:3px 8px}
 .kl-risiko{color:var(--action);font-weight:700}
 .kaufleiste .btn{min-height:54px;font-size:21px;box-shadow:none}
-@media (max-width:340px){.drei li{font-size:13px}.kl-preis b{font-size:20px}.kl-preis .spar{font-size:13px}.kaufleiste .btn{font-size:19px}.st-zeile{grid-template-columns:44px minmax(0,1fr) auto;gap:9px;padding:9px 10px}.st-bild,.st-icon{width:44px;height:44px}.summe-preis b{font-size:36px}}
+@media (max-width:340px){.drei li{font-size:13px}.kl-preis b{font-size:20px}.kl-preis .spar{font-size:13px}.kaufleiste .btn{font-size:19px}.st-zeile{grid-template-columns:44px minmax(0,1fr) auto;gap:9px;padding:9px 10px}.st-bild,.st-icon{width:44px;height:44px}.summe-preis b{font-size:44px}}
 
 @media (min-width:860px){
   body{font-size:19px;padding-bottom:96px}
@@ -381,7 +381,7 @@ details p{color:var(--ink-2);padding-right:10px}
 
     <div class="gal">
       <div class="slides" id="slides">
-        <img src="../../assets/lp6/paket-a.jpg?v=2" alt="Das Paket: Wellenpuls LWS, 8-Wochen-Plan als E-Book, Videoeinführung auf dem Tablet und persönliche Starthilfe mit Christian" width="1600" height="1200">
+        <img src="../../assets/lp6/paket-a.jpg?v=3" alt="Das Paket: Wellenpuls LWS, 8-Wochen-Rückenplan als E-Book, Videoeinführung auf dem Tablet und persönliche Starthilfe mit Christian" width="1600" height="1200">
         <div class="puls" role="img" aria-label="Frau sitzt auf dem Sofa, von hinten gesehen. Der Wellenpuls LWS sitzt am unteren Rücken, die Elektroden leuchten rot auf und senden Impulse in die tiefen Muskeln direkt über dem Gurt.">
           <img src="../../assets/lp5/sofa-hinten.jpg" alt="" width="1200" height="896">
           <span class="p-muskel" style="left:33.2%"></span><span class="p-muskel" style="left:38.4%"></span>
@@ -394,7 +394,7 @@ details p{color:var(--ink-2);padding-right:10px}
         <video src="../../assets/lp5/wirkung.mp4" poster="../../assets/lp5/wirkung-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Nahaufnahme des unteren Rückens: Die Elektroden im Gurt pulsieren rot, im selben Takt spannen sich die tiefen Muskeln direkt neben der Lendenwirbelsäule an."></video>
       </div>
       <div class="thumbs" id="thumbs" aria-label="Bilder">
-        <button type="button" aria-current="true" aria-label="Bild 1: das Paket"><img src="../../assets/lp6/paket-a.jpg?v=2" alt=""></button>
+        <button type="button" aria-current="true" aria-label="Bild 1: das Paket"><img src="../../assets/lp6/paket-a.jpg?v=3" alt=""></button>
         <button type="button" aria-label="Bild 2: Impulse für die tiefen Rückenmuskeln"><img src="../../assets/lp5/sofa-hinten.jpg" alt=""></button>
         <button type="button" aria-label="Bild 3: Anlegen"><img src="../../assets/lp6/anlegen.jpg" alt=""></button>
         <button type="button" aria-label="Bild 4: Am Schreibtisch"><img src="../../assets/lp6/schreibtisch.jpg" alt=""></button>
@@ -415,13 +415,13 @@ details p{color:var(--ink-2);padding-right:10px}
         <div class="st-zeile"><img class="st-bild" src="../../assets/lp6/st-gurt.jpg" alt="" width="240" height="240"><div class="st-text"><b>Wellenpuls LWS</b><span>mit Sprühflasche, Ladekabel und Reiseetui</span></div><div class="st-preis">489,00 €</div></div>
         <div class="st-zeile"><img class="st-bild" src="../../assets/lp4/st-gespraech.jpg" alt="" width="240" height="240"><div class="st-text"><b>Persönliche Starthilfe mit Christian</b><span>1:1-Gespräch mit dem Gründer</span></div><div class="st-preis"><span class="gratis">Geschenk</span><s>120 €</s></div></div>
         <div class="st-zeile"><img class="st-bild" src="../../assets/lp6/st-videos.jpg" alt="" width="240" height="240"><div class="st-text"><b>Dreiteilige Videoeinführung</b><span>zum Nachschauen, wann Sie möchten</span></div><div class="st-preis"><span class="gratis">Geschenk</span><s>79 €</s></div></div>
-        <div class="st-zeile"><img class="st-bild" src="../../assets/lp6/st-plan.jpg?v=2" alt="" width="240" height="240"><div class="st-text"><b>8-Wochen-Plan</b><span>E-Book zum Abhaken, mit Trainingserinnerung</span></div><div class="st-preis"><span class="gratis">Geschenk</span><s>34,90 €</s></div></div>
+        <div class="st-zeile"><img class="st-bild" src="../../assets/lp6/st-plan.jpg?v=3" alt="" width="240" height="240"><div class="st-text"><b>8-Wochen-Rückenplan</b><span>E-Book zum Abhaken, mit Trainingserinnerung</span></div><div class="st-preis"><span class="gratis">Geschenk</span><s>34,90 €</s></div></div>
         <div class="st-zeile"><div class="st-icon"><svg aria-hidden="true"><use href="#i-wagen"/></svg></div><div class="st-text"><b>Expressversand</b><span>in der Regel in <span data-lieferzeit>3 bis 5 Werktagen</span></span></div><div class="st-preis"><span class="gratis">Geschenk</span><s>9,90 €</s></div></div>
         <div class="st-zeile bf-an"><div class="st-icon"><svg aria-hidden="true"><use href="#i-schild"/></svg></div><div class="st-text"><b>Verlängerte Garantie</b><span>Rückgabe mindestens bis <span class="g-bis">15. Februar</span></span></div><div class="st-preis"><span class="gratis">Geschenk</span></div></div>
         <div class="st-zeile st-bonus bf-an"><div class="st-icon"><svg aria-hidden="true"><use href="#i-stern"/></svg></div><div class="st-text"><b>Neujahrsrabatt extra</b><button type="button" class="code-chip" data-code-kopieren="NEUJAHR" title="Code kopieren">NEUJAHR</button></div><div class="st-preis">−100 €</div></div>
         <div class="summe">
           <div class="summe-preis"><b><span class="bf-an">389 €</span><span class="bf-aus">489 €</span></b><small>Gesamtwert <s>732,80 €</s></small></div>
-          <div class="spar-gross"><b>Sie sparen <span class="bf-an">343,80 €</span><span class="bf-aus">243,80 €</span></b>gegenüber dem Gesamtwert inkl. Geschenke</div>
+          <div class="spar-gross"><b>Sie sparen <span class="bf-an">343,80 €</span><span class="bf-aus">243,80 €</span></b></div>
           <div class="frist bf-an">Der Neujahrsrabatt wird an der Kasse automatisch abgezogen. Er gilt bis 31.&nbsp;Januar.</div>
         </div>
       </div>
@@ -601,18 +601,18 @@ details p{color:var(--ink-2);padding-right:10px}
     <h2>30 Tage risikofrei testen</h2>
     <ol class="drei"><li>Bestellen</li><li>Ausprobieren</li><li>Entscheiden</li></ol>
 
-    <img class="paketbild" src="../../assets/lp6/paket-a.jpg?v=2" alt="Das Paket: Wellenpuls LWS, 8-Wochen-Plan als E-Book, Videoeinführung auf dem Tablet und persönliche Starthilfe mit Christian" width="1600" height="1200" loading="lazy">
+    <img class="paketbild" src="../../assets/lp6/paket-a.jpg?v=3" alt="Das Paket: Wellenpuls LWS, 8-Wochen-Rückenplan als E-Book, Videoeinführung auf dem Tablet und persönliche Starthilfe mit Christian" width="1600" height="1200" loading="lazy">
       <div class="stack">
         <div class="st-zeile"><img class="st-bild" src="../../assets/lp6/st-gurt.jpg" alt="" width="240" height="240" loading="lazy"><div class="st-text"><b>Wellenpuls LWS</b><span>mit Sprühflasche, Ladekabel und Reiseetui</span></div><div class="st-preis">489,00 €</div></div>
         <div class="st-zeile"><img class="st-bild" src="../../assets/lp4/st-gespraech.jpg" alt="" width="240" height="240" loading="lazy"><div class="st-text"><b>Persönliche Starthilfe mit Christian</b><span>1:1-Gespräch mit dem Gründer</span></div><div class="st-preis"><span class="gratis">Geschenk</span><s>120 €</s></div></div>
         <div class="st-zeile"><img class="st-bild" src="../../assets/lp6/st-videos.jpg" alt="" width="240" height="240" loading="lazy"><div class="st-text"><b>Dreiteilige Videoeinführung</b><span>zum Nachschauen, wann Sie möchten</span></div><div class="st-preis"><span class="gratis">Geschenk</span><s>79 €</s></div></div>
-        <div class="st-zeile"><img class="st-bild" src="../../assets/lp6/st-plan.jpg?v=2" alt="" width="240" height="240" loading="lazy"><div class="st-text"><b>8-Wochen-Plan</b><span>E-Book zum Abhaken, mit Trainingserinnerung</span></div><div class="st-preis"><span class="gratis">Geschenk</span><s>34,90 €</s></div></div>
+        <div class="st-zeile"><img class="st-bild" src="../../assets/lp6/st-plan.jpg?v=3" alt="" width="240" height="240" loading="lazy"><div class="st-text"><b>8-Wochen-Rückenplan</b><span>E-Book zum Abhaken, mit Trainingserinnerung</span></div><div class="st-preis"><span class="gratis">Geschenk</span><s>34,90 €</s></div></div>
         <div class="st-zeile"><div class="st-icon"><svg aria-hidden="true"><use href="#i-wagen"/></svg></div><div class="st-text"><b>Expressversand</b><span>in der Regel in <span data-lieferzeit>3 bis 5 Werktagen</span></span></div><div class="st-preis"><span class="gratis">Geschenk</span><s>9,90 €</s></div></div>
         <div class="st-zeile bf-an"><div class="st-icon"><svg aria-hidden="true"><use href="#i-schild"/></svg></div><div class="st-text"><b>Verlängerte Garantie</b><span>Rückgabe mindestens bis <span class="g-bis">15. Februar</span></span></div><div class="st-preis"><span class="gratis">Geschenk</span></div></div>
         <div class="st-zeile st-bonus bf-an"><div class="st-icon"><svg aria-hidden="true"><use href="#i-stern"/></svg></div><div class="st-text"><b>Neujahrsrabatt extra</b><button type="button" class="code-chip" data-code-kopieren="NEUJAHR" title="Code kopieren">NEUJAHR</button></div><div class="st-preis">−100 €</div></div>
         <div class="summe">
           <div class="summe-preis"><b><span class="bf-an">389 €</span><span class="bf-aus">489 €</span></b><small>Gesamtwert <s>732,80 €</s></small></div>
-          <div class="spar-gross"><b>Sie sparen <span class="bf-an">343,80 €</span><span class="bf-aus">243,80 €</span></b>gegenüber dem Gesamtwert inkl. Geschenke</div>
+          <div class="spar-gross"><b>Sie sparen <span class="bf-an">343,80 €</span><span class="bf-aus">243,80 €</span></b></div>
           <div class="frist bf-an">Der Neujahrsrabatt wird an der Kasse automatisch abgezogen. Er gilt bis 31.&nbsp;Januar.</div>
         </div>
       </div>
