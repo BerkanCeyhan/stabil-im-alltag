@@ -20,23 +20,24 @@
  *   ?kasse=shopify                 nur dieser Browser geht zu Shopify (Test), bleibt gespeichert
  *   ?kasse=alt                     Test beenden, wieder alte Kasse
  *
- * Rabattcode automatisch (seit 11.12.2026): Solange AKTION laeuft, geht die Weiterleitung
+ * Rabattcode automatisch (seit 11.12.2026): Solange eine der AKTIONEN laeuft, geht die Weiterleitung
  * ueber Shopifys Rabattlink /discount/<CODE>?redirect=/pages/kasse?... Shopify setzt dabei
  * das Cookie discount_code, und die Kasse zieht den Code ohne Eingabe ab. Getestet am
  * 11.12.2026: Kasse zeigt "Rabattcode WEIHNACHTEN (-100,00 EUR)", Gesamt 389,00 EUR.
  * Die Kundin kann den Code an der Kasse weiterhin selbst eingeben oder entfernen.
- * Zeitraum wie in assets/aktion.js; wer das Enddatum aendert, aendert es auch hier.
+ * Es wird immer hoechstens ein Code gesetzt. Zeiten sind deutsche Zeit, "bis" zaehlt nicht mehr
+ * dazu. WEIHNACHTEN hat denselben Zeitraum wie assets/aktion.js, NEUJAHR endet wie der Code in
+ * Shopify am 31.01.2027 um 23:59 Uhr. Wer ein Enddatum aendert, aendert es an beiden Stellen.
  *   ?code=0                        ohne automatischen Code weiterleiten (Test)
  */
 (function () {
   var FUER_ALLE = true;
   var BRUECKE = 'https://kasse.stabil-im-alltag.de/pages/kasse';
   var KEY = 'sia_kasse';
-  var AKTION = {
-    code: 'WEIHNACHTEN',
-    von: Date.parse('2026-12-06T00:00:00+01:00'),
-    bis: Date.parse('2026-12-25T00:00:00+01:00')
-  };
+  var AKTIONEN = [
+    { code: 'WEIHNACHTEN', von: Date.parse('2026-12-06T00:00:00+01:00'), bis: Date.parse('2026-12-25T00:00:00+01:00') },
+    { code: 'NEUJAHR', von: Date.parse('2026-12-25T00:00:00+01:00'), bis: Date.parse('2027-02-01T00:00:00+01:00') }
+  ];
 
   var p = new URLSearchParams(location.search);
   var k = (p.get('kasse') || '').toLowerCase();
@@ -77,8 +78,9 @@
 
   // Rabattcode automatisch: Umweg ueber /discount/<CODE>, danach weiter zur Bruecke.
   var jetzt = Date.now();
-  if (AKTION.code && p.get('code') !== '0' && jetzt >= AKTION.von && jetzt < AKTION.bis) {
-    var rabatt = new URL('/discount/' + encodeURIComponent(AKTION.code), ziel.origin);
+  var aktion = AKTIONEN.filter(function (a) { return jetzt >= a.von && jetzt < a.bis; })[0];
+  if (aktion && p.get('code') !== '0') {
+    var rabatt = new URL('/discount/' + encodeURIComponent(aktion.code), ziel.origin);
     rabatt.searchParams.set('redirect', ziel.pathname + ziel.search);
     ziel = rabatt;
   }
