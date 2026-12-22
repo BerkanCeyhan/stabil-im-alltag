@@ -736,15 +736,6 @@ h3{font-size:1.12rem;font-weight:600}
   });},{passive:true});
 })();
 
-/* Voraussichtliches Lieferdatum: heute + 2 Werktage, Wochenende uebersprungen */
-(function(){
-  var el=document.getElementById('liefer'),tag=document.getElementById('liefer-tag');
-  if(!el||!tag)return;
-  var d=new Date(),n=0;
-  while(n<2){d.setDate(d.getDate()+1);var w=d.getDay();if(w!==0&&w!==6)n++;}
-  try{tag.textContent=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});el.hidden=false;}catch(e){}
-})();
-
 /* Bewegung reduzieren: Clip anhalten, Steuerung zeigen */
 (function(){
   var v=document.getElementById('how-video');
@@ -761,6 +752,7 @@ h3{font-size:1.12rem;font-weight:600}
   new IntersectionObserver(function(e){inOffer=e[0].isIntersecting;upd();},{threshold:0.15}).observe(offer);
 })();
 </script>
+<script src="../../assets/lieferdatum.js"></script>
 <script src="../../assets/messung.js" data-seite="lp3" defer></script>
 <script src="../../assets/consent.js" defer></script>
 </body>
