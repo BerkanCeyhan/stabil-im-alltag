@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../../../assets/logo_transparent.png">
   <link rel="apple-touch-icon" href="../../../assets/logo_transparent.png">
-  <script src="../../../assets/aktion.js"></script>
+  <script src="../../../assets/aktion.js?v=2"></script>
   <script src="../../../assets/preistest.js"></script>
   <style>
     /* Rabattaktion (assets/aktion.js setzt .bf am <html>; jetzt Weihnachtsrabatt bis 24.12.2026) */
@@ -22,7 +22,7 @@
     .bf-hinweis .code{font-weight:800;letter-spacing:.04em;white-space:nowrap}
     .bf-hinweis .flocke{width:15px;height:15px;vertical-align:-2px;margin-right:6px;color:#123f30}
     .al-text .flocke{width:13px;height:13px;vertical-align:-1px;margin-right:4px;color:#123f30}
-    /* Preistest: .p-a nur bei 489 €, .p-b nur bei 299 € mit Neukunden-Rabatt (assets/preistest.js) */
+    /* Alter Preistest, beendet: .p-a ist immer sichtbar (assets/preistest.js) */
     .v-rabatt .p-a{display:none!important}
     html:not(.v-rabatt) .p-b{display:none!important}
 
@@ -807,8 +807,6 @@
 
       <p>Ich habe ihn jetzt über vier Monate regelmäßig genutzt. Bei 64 Einheiten sind das gut 7 Euro pro Einheit.</p>
 
-      <p class="p-b">Gerade bekommen Neukunden 38 % Rabatt mit dem Code NEUKUNDE, den Sie einfach an der Kasse eingeben. Dann kostet der Wellenpuls 299 Euro, bei 64 Einheiten keine 5 Euro pro Einheit.</p>
-
       <p>Der Hersteller gibt eine 30-Tage-Geld-zurück-Garantie. Wenn Sie in den ersten 30 Tagen merken, dass es nichts für Sie ist, schicken Sie ihn zurück und bekommen Ihr Geld.</p>
 
       <div class="bf-hinweis bf-an">
@@ -837,7 +835,7 @@
     <!-- ═══ CTA ═══ -->
     <div class="cta-final" data-mess="cta-ende">
       <a href="../../lp4/" class="btn-primary track-lead" data-mess-klick="cta-ende">Hier können Sie den Wellenpuls LWS ansehen und 30 Tage testen</a>
-      <div class="cta-terms"><span class="bf-aus">489 € · kostenloser Versand · 30 Tage Geld zurück · Lieferung in der Regel innerhalb von 2 Werktagen</span><span class="bf-an">Weihnachtsrabatt bis 24.12.: 389 € statt 489 € mit dem Code WEIHNACHTEN · kostenloser Versand · Rückgabe mindestens bis 15. Januar · Lieferung in der Regel innerhalb von 2 Werktagen</span></div>
+      <div class="cta-terms"><span class="bf-aus">489 € · kostenloser Versand · 30 Tage Geld zurück · Lieferung in der Regel in <span data-lieferzeit>3 bis 5 Werktagen</span></span><span class="bf-an">Weihnachtsrabatt bis 24.12.: 389 € statt 489 € mit dem Code WEIHNACHTEN · kostenloser Versand · Rückgabe mindestens bis 15. Januar · Lieferung in der Regel in <span data-lieferzeit>3 bis 5 Werktagen</span></span></div>
     </div>
 
 
@@ -875,5 +873,6 @@
 <script src="../../../assets/angebot-leiste.js" defer></script>
 <script src="../../../assets/messung.js" data-seite="adv-ruecken" defer></script>
 <script src="../../../assets/consent.js" defer></script>
+<script src="../../../assets/lieferdatum.js?v=2"></script>
 </body>
 </html>

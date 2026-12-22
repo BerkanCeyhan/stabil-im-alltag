@@ -16,6 +16,7 @@
  *
  * Schalter: TEST_AKTIV = false zeigt allen ohne Parameter 489 €.
  *
+ * Seit 22.12.2026 ist der Code NEUKUNDE in Shopify abgeschaltet, Variante b gibt es nicht mehr.
  * Seit 15.11.2026 ist der Test beendet: NUR_REGULAER = true zeigt jedem 489 €, auch wenn der
  * Browser noch Variante b gespeichert hat oder ein alter Anzeigenlink ?angebot=neukunde trägt.
  */
@@ -25,7 +26,7 @@
   var KEY = 'sia_preistest_2026_10';
   var V = {
     a: { variante: 'a', preis: 489, code: '', param: 'regulaer' },
-    b: { variante: 'b', preis: 299, code: 'NEUKUNDE', param: 'neukunde' }
+    b: { variante: 'a', preis: 489, code: '', param: 'regulaer' }
   };
 
   var p = '';

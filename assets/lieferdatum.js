@@ -1,16 +1,21 @@
 /*
- * Voraussichtliches Lieferdatum: heute + 2 Werktage.
+ * Lieferzeit für alle Seiten. Nur die nächste Zeile "var VON = …, BIS = …" ändern, dann stimmen
+ * Texte und berechnete Liefertermine überall. In Shopify steht dieselbe Angabe noch an der
+ * Versandart (Kasse) und in der Versandrichtlinie.
  *
- * Nicht mitgezählt werden Samstag, Sonntag, die bundesweiten Feiertage, Fronleichnam und Allerheiligen
- * (Versand aus Nordrhein-Westfalen), Heilige Drei Könige (Zustellung im Süden) sowie der 24. und 31.
- * Dezember. Die beweglichen Feiertage werden
- * aus dem Osterdatum berechnet, die Liste muss also nicht jedes Jahr gepflegt werden.
+ * Texte:   <span data-lieferzeit>3 bis 5 Werktagen</span>            wird "VON bis BIS Werktagen"
+ *          <span data-lieferzeit="werktage">3 bis 5 Werktage</span>  wird "VON bis BIS Werktage"
+ *          window.SIA_lieferzeit                                     für Texte, die ein Skript baut
+ * Termine: #liefer-tag bekommt "29. Dezember und dem 4. Januar", #liefer wird eingeblendet und
+ *          #liefer-fest (Text ohne Datum) dafür ausgeblendet.
  *
- * Schreibt das Datum in #liefer-tag und blendet #liefer ein. Gibt es #liefer-fest (Text ohne Datum),
- * wird es dafür ausgeblendet. Mit data-werktage="3-5" an #liefer steht dort eine Spanne statt eines Tages. Test: window.SIA_lieferdatum(new Date(2026, 11, 23)).
+ * Nicht als Werktag zählen Samstag, Sonntag, die bundesweiten Feiertage, Fronleichnam und
+ * Allerheiligen (Versand aus Nordrhein-Westfalen), Heilige Drei Könige (Zustellung im Süden) sowie
+ * der 24. und 31. Dezember. Die beweglichen Feiertage werden aus dem Osterdatum berechnet.
+ * Test: window.SIA_lieferdatum(new Date(2026, 11, 23), 3)
  */
 (function () {
-  var WERKTAGE = 2;
+  var VON = 3, BIS = 5;
   var FEST = ['1-1', '1-6', '5-1', '10-3', '11-1', '12-24', '12-25', '12-26', '12-31'];
   // Abstand zum Ostersonntag: Karfreitag, Ostermontag, Himmelfahrt, Pfingstmontag, Fronleichnam
   var BEWEGLICH = [-2, 1, 39, 50, 60];
@@ -37,20 +42,22 @@
 
   function lieferdatum(start, tage) {
     var d = new Date(start.getFullYear(), start.getMonth(), start.getDate(), 12), n = 0;
-    while (n < (tage || WERKTAGE)) { d.setDate(d.getDate() + 1); if (!frei(d)) n++; }
+    while (n < (tage || BIS)) { d.setDate(d.getDate() + 1); if (!frei(d)) n++; }
     return d;
   }
   window.SIA_lieferdatum = lieferdatum;
 
+  window.SIA_lieferzeit = VON + ' bis ' + BIS + ' Werktagen';
+  document.querySelectorAll('[data-lieferzeit]').forEach(function (e) {
+    e.textContent = VON + ' bis ' + BIS + (e.getAttribute('data-lieferzeit') === 'werktage' ? ' Werktage' : ' Werktagen');
+  });
+
   var el = document.getElementById('liefer'), tag = document.getElementById('liefer-tag');
   if (!el || !tag) return;
   try {
-    var spanne = (el.getAttribute('data-werktage') || '').match(/^(\d+)-(\d+)$/);
-    tag.textContent = spanne
-      ? [spanne[1], spanne[2]].map(function (n) {
-          return lieferdatum(new Date(), +n).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
-        }).join(' und dem ')
-      : lieferdatum(new Date()).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+    tag.textContent = [VON, BIS].map(function (n) {
+      return lieferdatum(new Date(), n).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
+    }).join(' und dem ');
     el.hidden = false;
     var fest = document.getElementById('liefer-fest');
     if (fest) fest.hidden = true;

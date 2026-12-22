@@ -132,7 +132,7 @@ a{color:inherit;text-decoration:none}
       <div class="next-step">
         <div class="step-num">2</div>
         <div>
-          <div class="step-title">Lieferung in 2 bis 3 Werktagen</div>
+          <div class="step-title">Lieferung in <span data-lieferzeit>3 bis 5 Werktagen</span></div>
           <div class="step-text">Dein Wellenpuls LWS wird noch heute verpackt und per DHL versendet. Die Tracking-Nummer erhältst du per E-Mail. In Einzelfällen kann sich die Lieferung etwas verzögern.</div>
         </div>
       </div>
@@ -238,7 +238,7 @@ a{color:inherit;text-decoration:none}
     if (erste) erste.textContent = '489,00 €';
     var zeile = document.createElement('div');
     zeile.className = 'order-row';
-    zeile.innerHTML = '<div class="order-row-name"><span class="ck">✓</span> Neukunden-Rabatt (Code NEUKUNDE)</div><div class="order-row-price">− 190,00 €</div>';
+    zeile.innerHTML = '<div class="order-row-name"><span class="ck">✓</span> Rabatt</div><div class="order-row-price">− ' + (489 - b.betrag).toFixed(2).replace('.', ',') + ' €</div>';
     var row1 = document.querySelector('.order-row');
     if (row1 && row1.parentNode) row1.parentNode.insertBefore(zeile, row1.nextSibling);
     var total = document.querySelector('.order-total span:last-child');
@@ -250,5 +250,6 @@ a{color:inherit;text-decoration:none}
 </script>
 <script src="../../assets/messung.js" data-seite="danke" defer></script>
 <script src="../../assets/consent.js" defer></script>
+<script src="../../assets/lieferdatum.js?v=2"></script>
 </body>
 </html>

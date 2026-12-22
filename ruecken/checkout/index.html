@@ -324,7 +324,7 @@ select{
           <div class="sum-img"><img src="../../assets/product-image-1.png" alt="Wellenpuls LWS – das komplette Paket"></div>
           <div class="sum-body">
             <div class="sum-name">Wellenpuls LWS</div>
-            <div class="sum-sub">Inkl. Reiseetui · Lieferung in 2 Werktagen</div>
+            <div class="sum-sub">Inkl. Reiseetui · Lieferung in <span data-lieferzeit>3 bis 5 Werktagen</span></div>
             <div class="offer-list">
               <div class="offer-row"><div class="or-name"><span class="ck">✓</span> Wellenpuls LWS + Reiseetui</div><div class="or-price">489,00 €</div></div>
               <div class="offer-row"><div class="or-name"><span class="ck">✓</span> 1:1 Beratung mit Christian</div><div class="or-price"><span class="gratis">Gratis</span><span class="original">120,00 €</span></div></div>
@@ -524,7 +524,7 @@ select{
             <div class="trust-row">
               <span>🛡 30 Tage Geld-zurück</span>
               <span>📦 Kostenloser Versand</span>
-              <span>🚚 2 Werktage Lieferzeit</span>
+              <span>🚚 <span data-lieferzeit="werktage">3 bis 5 Werktage</span> Lieferzeit</span>
             </div>
 
           </div>
@@ -539,7 +539,7 @@ select{
         <div class="sum-img"><img src="../../assets/product-image-1.png" alt="" loading="eager"></div>
         <div class="sum-body">
           <div class="sum-name">Wellenpuls LWS</div>
-          <div class="sum-sub">Inkl. Reiseetui · Lieferung in 2 Werktagen</div>
+          <div class="sum-sub">Inkl. Reiseetui · Lieferung in <span data-lieferzeit>3 bis 5 Werktagen</span></div>
           <div class="offer-list">
             <div class="offer-row"><div class="or-name"><span class="ck">✓</span> Wellenpuls LWS + Reiseetui</div><div class="or-price">489,00 €</div></div>
             <div class="offer-row"><div class="or-name"><span class="ck">✓</span> 1:1 Beratung mit Christian</div><div class="or-price"><span class="gratis">Gratis</span><span class="original">120,00 €</span></div></div>
@@ -625,34 +625,13 @@ select{
 const MAKE_WEBHOOK_URL = 'https://hook.eu2.make.com/wk4v2q911h2j1nx89voqd25lq80ymuln';
 // ────────────────────────────────────────────────────────────
 
-// Preistest Oktober 2026 (assets/preistest.js): ?angebot=neukunde zeigt 299 € mit
-// 38 % Neukunden-Rabatt. Der Checkout wuerfelt nicht selbst, er wird auch von lp und lp2
-// genutzt. Der Code laeuft als "aktion" ueber dieselbe Make-Route wie sommer100 und
-// ist in WooCommerce als Gutschein FSBA7RF3 angelegt (190 EUR Festbetrag).
+// Preistest Oktober 2026 beendet, der Neukunden-Rabatt gilt seit 22.12.2026 nicht mehr. Der Preis ist immer 489 €.
 var ANGEBOT = (function(){
   var p = '';
   try { p = (new URLSearchParams(location.search).get('angebot') || '').toLowerCase(); } catch(e){}
   var quelle = '';
   try { var g = JSON.parse(localStorage.getItem('sia_preistest_2026_10') || 'null'); if (g) quelle = g.quelle || ''; } catch(e){}
-  // Sichtbar heisst der Code NEUKUNDE (Anzeigen, Seiten). In WooCommerce ist der Gutschein als
-  // FSBA7RF3 angelegt; diesen Code bekommt Make als "aktion" und traegt ihn in die Bestellung ein.
-  if (p === 'neukunde') return { variante: 'b', betrag: 299, betragText: '299,00 €', code: 'FSBA7RF3', quelle: quelle };
   return { variante: p === 'regulaer' ? 'a' : '', betrag: 489, betragText: '489,00 €', code: '', quelle: quelle };
-})();
-(function(){
-  if (ANGEBOT.variante !== 'b') return;
-  document.querySelectorAll('.ms-amount, .tf-amount').forEach(function(el){ el.textContent = ANGEBOT.betragText; });
-  var lbl = document.getElementById('btn-label');
-  if (lbl) lbl.textContent = 'Jetzt sicher bezahlen · ' + ANGEBOT.betragText;
-  document.querySelectorAll('.offer-list').forEach(function(list){
-    var row = document.createElement('div');
-    row.className = 'offer-row rabatt-row';
-    row.innerHTML = '<div class="or-name"><span class="ck">✓</span> Neukunden-Rabatt (Code NEUKUNDE)</div><div class="or-price">− 190,00 €</div>';
-    var first = list.querySelector('.offer-row');
-    if (first && first.nextSibling) list.insertBefore(row, first.nextSibling); else list.appendChild(row);
-  });
-  document.querySelectorAll('.tr.sav span:last-child').forEach(function(el){ el.textContent = '− 433,80 €'; });
-  document.querySelectorAll('.tf-badge').forEach(function(el){ el.textContent = el.textContent.replace('33 % gespart', '59 % gespart'); });
 })();
 
 // Countdown
@@ -878,5 +857,6 @@ document.getElementById('checkout-form').addEventListener('submit', async functi
 </script>
 <script src="../../assets/messung.js" data-seite="checkout" defer></script>
 <script src="../../assets/consent.js" defer></script>
+<script src="../../assets/lieferdatum.js?v=2"></script>
 </body>
 </html>

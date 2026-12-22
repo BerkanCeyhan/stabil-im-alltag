@@ -10,7 +10,7 @@
  * kein AddToCart, weil die Meta-App im Shop das AddToCart selbst meldet.
  *
  * Die Bruecke (Shopify-Theme, templates/page.kasse.liquid) bekommt:
- *   angebot   neukunde | regulaer   (aus assets/preistest.js, wie bisher per ?angebot=)
+ *   angebot   regulaer              (neukunde wird seit 22.12.2026 nicht mehr weitergegeben, der Code ist aus)
  *   consent   ja | nein             (Marketing-Einwilligung aus dem Banner, fehlt = unentschieden)
  *   utm_*, fbclid, gclid, ...       (aus dem Cookie sia_attr von assets/consent.js)
  *   preis_quelle, seite             (Preistest-Auswertung, Herkunftsseite)
@@ -58,7 +58,8 @@
 
   var ziel = new URL(BRUECKE);
   var angebot = (p.get('angebot') || '').toLowerCase();
-  if (angebot === 'neukunde' || angebot === 'regulaer') ziel.searchParams.set('angebot', angebot);
+  if (angebot === 'neukunde') angebot = 'regulaer';
+  if (angebot === 'regulaer') ziel.searchParams.set('angebot', angebot);
   try {
     var g = JSON.parse(localStorage.getItem('sia_preistest_2026_10') || 'null');
     if (g && g.quelle) ziel.searchParams.set('preis_quelle', g.quelle);

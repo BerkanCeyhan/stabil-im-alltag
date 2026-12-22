@@ -59,7 +59,7 @@ a{color:var(--brand)}
 .v-eltern .only-selbst{display:none}
 .only-eltern-i{display:none}
 .v-eltern .only-eltern-i{display:inline}
-/* Preistest: .p-a nur bei 489 €, .p-b nur bei 299 € mit Neukunden-Rabatt (assets/preistest.js) */
+/* Alter Preistest, beendet: .p-a ist immer sichtbar (assets/preistest.js) */
 .code-copy{display:inline-block;padding:1px 10px;border:2px dashed currentColor;border-radius:8px;background:#fff;color:inherit;font:inherit;font-weight:800;letter-spacing:.04em;cursor:pointer}
 .code-copy:hover{background:#f2f6ff}
 .v-rabatt .p-a{display:none!important}
@@ -389,8 +389,7 @@ h3{font-size:1.12rem;font-weight:600}
 
 <div class="bar">
   <span><svg class="ico"><use href="#i-shield"/></svg>30 Tage testen, Geld zurück</span>
-  <span><svg class="ico"><use href="#i-truck"/></svg>Kostenloser Versand in 2 Werktagen</span>
-  <span class="p-b"><svg class="ico"><use href="#i-check"/></svg>38 % Neukunden-Rabatt mit Code NEUKUNDE</span>
+  <span><svg class="ico"><use href="#i-truck"/></svg><i style="font-style:normal">Kostenloser Versand in <span data-lieferzeit>3 bis 5 Werktagen</span></i></span>
 </div>
 
 <header class="top">
@@ -441,14 +440,12 @@ h3{font-size:1.12rem;font-weight:600}
       </ul>
 
       <div class="pricebox p-a"><span class="now">489 €</span><span class="was">statt <s>732,80 €</s></span><span class="save">Sie sparen 243,80 €</span></div>
-      <div class="pricebox p-b"><span class="now">299 €</span><span class="was">statt <s>732,80 €</s></span><span class="save">Sie sparen 433,80 €</span></div>
-      <p class="code-hint p-b">Komplettpaket inklusive 38 % Neukunden-Rabatt auf den Gurt. Geben Sie an der Kasse den Code <button type="button" class="code-copy" data-code-kopieren="NEUKUNDE" title="Code kopieren">NEUKUNDE</button> ein.</p>
       <a href="../checkout/" class="btn track-atc" data-mess-klick="kauf-oben">Jetzt bestellen<small>und 30 Tage zu Hause testen</small></a>
-      <p class="liefer" id="liefer" hidden><svg class="ico"><use href="#i-truck"/></svg><span>Heute bestellt, voraussichtlich am <b id="liefer-tag"></b> bei Ihnen</span></p>
+      <p class="liefer" id="liefer" hidden><svg class="ico"><use href="#i-truck"/></svg><span>Heute bestellt, voraussichtlich zwischen dem <b id="liefer-tag"></b> bei Ihnen</span></p>
 
       <div class="assure">
         <div class="seal-row"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-seal"/></svg><p><b>30 Tage Geld-zurück-Garantie</b>Hilft er Ihnen nicht, bekommen Sie den vollen Kaufpreis zurück. Eine E-Mail genügt.</p></div>
-        <div class="meta"><svg class="ico"><use href="#i-truck"/></svg><span>Kostenloser Versand, in der Regel in 2 Werktagen</span></div>
+        <div class="meta"><svg class="ico"><use href="#i-truck"/></svg><span>Kostenloser Versand, in der Regel in <span data-lieferzeit>3 bis 5 Werktagen</span></span></div>
         <div class="pay"><img src="../../assets/lp3/zahlung.png" alt="PayPal, Mastercard, Visa" width="470" height="121"><span>Einmalige Zahlung, kein Abo</span></div>
       </div>
 
@@ -459,8 +456,7 @@ h3{font-size:1.12rem;font-weight:600}
           <li><span><b>1:1-Gespräch</b> mit Gründer Christian</span><span class="tag">gratis<s>120 €</s></span></li>
           <li><span><b>Videokurs</b> in 3 Videos</span><span class="tag">gratis<s>79 €</s></span></li>
           <li><span><b>E-Book</b> mit Startplan</span><span class="tag">gratis<s>34,90 €</s></span></li>
-          <li><span><b>Versand</b> in 2 Werktagen</span><span class="tag">gratis<s>9,90 €</s></span></li>
-          <li class="p-b"><span><b>Neukunden-Rabatt</b> mit Code NEUKUNDE an der Kasse</span><span class="tag plain">−190,00 €</span></li>
+          <li><span><b>Versand</b> in <span data-lieferzeit>3 bis 5 Werktagen</span></span><span class="tag">gratis<s>9,90 €</s></span></li>
         </ul>
       </div>
     </div>
@@ -579,7 +575,7 @@ h3{font-size:1.12rem;font-weight:600}
       </ul>
     </div>
     <div class="mid-cta">
-      <a href="../checkout/" class="btn btn-inline track-atc" data-mess-klick="kauf-paket">Jetzt bestellen<small><span class="p-a">489 € inklusive Bonus-Paket</span><span class="p-b">299 € statt 732,80 €, mit Code NEUKUNDE</span></small></a>
+      <a href="../checkout/" class="btn btn-inline track-atc" data-mess-klick="kauf-paket">Jetzt bestellen<small><span class="p-a">489 € inklusive Bonus-Paket</span></small></a>
       <p><svg class="ico"><use href="#i-shield"/></svg>30 Tage testen, Geld zurück</p>
     </div>
   </div>
@@ -675,13 +671,11 @@ h3{font-size:1.12rem;font-weight:600}
       <p class="kicker">Ohne Risiko</p>
       <h2>Testen Sie 30 Tage lang zu Hause</h2>
       <ul class="g-steps">
-        <li><svg class="ico"><use href="#i-box"/></svg><span><b>Bestellen:</b> In 2 Werktagen ist das Paket bei Ihnen.</span></li>
+        <li><svg class="ico"><use href="#i-box"/></svg><span><b>Bestellen:</b> In der Regel in <span data-lieferzeit>3 bis 5 Werktagen</span> ist das Paket bei Ihnen.</span></li>
         <li><svg class="ico"><use href="#i-cal"/></svg><span><b>Ausprobieren:</b> Vier Wochen, zweimal pro Woche, wie in der Studie.</span></li>
         <li><svg class="ico"><use href="#i-mail"/></svg><span><b>Entscheiden:</b> Kein Unterschied? Eine E-Mail an Christian, und Sie bekommen den vollen Kaufpreis zurück.</span></li>
       </ul>
       <div class="pricebox p-a"><span class="now">489 €</span><span class="was">statt <s>732,80 €</s></span><span class="save">Bonus-Paket gratis</span></div>
-      <div class="pricebox p-b"><span class="now">299 €</span><span class="was">statt <s>732,80 €</s></span><span class="save">Sie sparen 433,80 €</span></div>
-      <p class="code-hint p-b">Komplettpaket mit Bonus-Paket und 38 % Neukunden-Rabatt. Geben Sie an der Kasse den Code <button type="button" class="code-copy" data-code-kopieren="NEUKUNDE" title="Code kopieren">NEUKUNDE</button> ein.</p>
       <a href="../checkout/" class="btn track-atc" data-mess-klick="kauf-unten">Jetzt bestellen<small>und 30 Tage zu Hause testen</small></a>
       <p class="fine">Kostenloser Versand. Einmalige Zahlung per PayPal oder Karte.</p>
     </div>
@@ -700,7 +694,7 @@ h3{font-size:1.12rem;font-weight:600}
       <details><summary>Kann ich ihn für meine Eltern bestellen?</summary><div>Ja. Viele bestellen den Wellenpuls für ihre Mutter oder ihren Vater. Das Gespräch mit Christian kann auch direkt mit Ihrer Mutter oder Ihrem Vater stattfinden.</div></details>
       <details><summary>Für wen ist das Gerät nicht geeignet?</summary><div>Nicht geeignet bei Herzschrittmacher, Metallimplantaten im Rumpfbereich, Epilepsie, Herzrhythmusstörungen, in der Schwangerschaft und bei stark veränderten Blutdruckwerten. Bei bestehenden Erkrankungen sprechen Sie bitte vorher mit Ihrer Ärztin oder Ihrem Arzt.</div></details>
       <details><summary>Was passiert im Gespräch mit Christian?</summary><div>Christian erklärt, wie Sie die richtige Stufe finden, welche Fehler Sie vermeiden sollten und wie Sie die Einheiten in Ihren Alltag einbauen.</div></details>
-      <details><summary>Muss ich ein Abo abschließen?</summary><div>Nein. Sie zahlen einmal <span class="p-a">489 Euro</span><span class="p-b">299 Euro, also 489 Euro abzüglich Ihres Neukunden-Rabatts</span>. Klebepads zum Nachkaufen brauchen Sie nicht, die Elektroden sind im Gurt eingearbeitet.</div></details>
+      <details><summary>Muss ich ein Abo abschließen?</summary><div>Nein. Sie zahlen einmal <span class="p-a">489 Euro</span>. Klebepads zum Nachkaufen brauchen Sie nicht, die Elektroden sind im Gurt eingearbeitet.</div></details>
     </div>
     <div class="contact">
       <img src="../../assets/lp3/christian.jpg" alt="" width="56" height="56" loading="lazy">
@@ -719,7 +713,6 @@ h3{font-size:1.12rem;font-weight:600}
 
 <div class="sticky" id="sticky" aria-hidden="true">
   <div class="sticky-text p-a"><b>489 €</b>30 Tage Geld zurück</div>
-  <div class="sticky-text p-b"><b>299 € <s style="font-size:0.8rem;font-weight:400;color:var(--muted)">732,80 €</s></b>38 % Neukunden-Rabatt</div>
   <a href="../checkout/" class="btn track-atc" tabindex="-1" data-mess-klick="kauf-leiste">Jetzt bestellen</a>
 </div>
 
@@ -752,7 +745,7 @@ h3{font-size:1.12rem;font-weight:600}
   new IntersectionObserver(function(e){inOffer=e[0].isIntersecting;upd();},{threshold:0.15}).observe(offer);
 })();
 </script>
-<script src="../../assets/lieferdatum.js"></script>
+<script src="../../assets/lieferdatum.js?v=2"></script>
 <script src="../../assets/messung.js" data-seite="lp3" defer></script>
 <script src="../../assets/consent.js" defer></script>
 </body>
